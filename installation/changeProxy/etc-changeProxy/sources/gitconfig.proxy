@@ -1,0 +1,7 @@
+[http]
+	proxy= PROXY_PROTOCOL://PROXY_HOST:PROXY_PORT
+[user]
+	name = Jérôme Henry-Barnaudière
+	email = henry-barnaudiere.j@allier.fr
+[core]
+	editor = vim

@@ -1,0 +1,11 @@
+dn: cn=config
+changetype: modify
+delete: olcDisallows
+
+dn: cn=config
+changetype: modify
+delete: olcRequires
+
+dn: olcDatabase={-1}frontend,cn=config
+changetype: modify
+delete: olcRequires

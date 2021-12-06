@@ -1,0 +1,44 @@
+dn: uid=j.henrybarnaudiere,ou=Administration,ou=DOSI,ou=DGA-R,ou=DGS,ou=Mais
+ on Communale,ou=Users,dc=smh,dc=fr
+structuralObjectClass: inetOrgPerson
+entryUUID: c3d3e68a-ef0f-1034-9e86-99a63cc77169
+creatorsName: cn=admin,dc=smh,dc=fr
+createTimestamp: 20150914093605Z
+accountStatus: active
+title: Directeur
+manager: uid=r.perol,ou=Administration,ou=DGA-R,ou=DGS,ou=Maison Communale,o
+ u=Users,dc=smh,dc=fr
+uidNumber: 1468
+gidNumber: 5335
+givenName:: SsOpcsO0bWU=
+sn:: SGVucnktQmFybmF1ZGnDqHJl
+mail: jerome.henrybarnaudiere@saintmartindheres.fr
+cn:: SsOpcsO0bWUgSGVucnktQmFybmF1ZGnDqHJl
+homeDirectory: /home/directions/Systemes_dinformation/j.henrybarnaudiere
+loginShell: /bin/false
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+objectClass: posixAccount
+objectClass: qmailUser
+objectClass: sambaSamAccount
+objectClass: shadowAccount
+objectClass: top
+objectClass: smhUser
+sambaSID: S-1-5-21-3569823669-4082159723-801871567-1468
+uid: j.henrybarnaudiere
+smhPhoto: jhenrybarnaudiere.jpg
+smhPoste:: RGlyZWN0ZXVyKHRyaWNlKSBTeXN0w6htZXMgZCdJbmZvcm1hdGlvbg==
+smhStatus: 1
+description:: RGlyZWN0ZXVyIGRlIGxhIERPU0kg
+mobile: 06 19 12 32 52
+mailAlternateAddress: jerome.henry-barnaudiere@saintmartindheres.fr
+mailAlternateAddress: jhb@saintmartindheres.fr
+mailAlternateAddress: correction-organigramme@saintmartindheres.fr
+mailAlternateAddress: eco-informatique@saintmartindheres.fr
+smhMatricule: 04706
+telephoneNumber: 7375
+userPassword:: e21kNX1na1BZUElOcExxTDNsTTlDZk96WERBPT0=
+entryCSN: 20180509155657.183265Z#000000#000#000000
+modifiersName: cn=admin,dc=smh,dc=fr
+modifyTimestamp: 20180509155657Z

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Exec=/etc/scripts/proxy.sh
+Name=Proxy O3
+GenericName=Proxy 03
+Encoding=UTF-8
+Type=Application
+Terminal=true

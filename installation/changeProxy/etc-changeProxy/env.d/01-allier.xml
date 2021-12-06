@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<environment name="Allier" description="Réseau interne CD03" ip="150.">
+    <!-- Informations sur le proxy -->
+    <proxy host="150.1.10.121" port="3128">
+        <http protocol="http"/>
+        <authentication name="henry-barnaudiere.j" pwd="Junior_0300"/>
+        <https protocol="http"/>
+    </proxy>
+    <!-- Liste des comptes (autre que root) pour lesquels appliquer les modifications -->
+    <account>jhb</account>
+    <!-- Fichier(s) à générer / déplacer / copier / supprimer -->
+    <file runas="root">
+        <source>dnf.conf.proxy-auth</source>
+        <destination>/etc/dnf/dnf.conf</destination>
+    </file>
+    <file runas="root">
+        <source>wgetrc.proxy-auth</source>
+        <destination>/etc/wgetrc</destination>
+    </file>
+    <!-- Pour Raspberry PI-->
+    <!--
+    <file runas="root">
+        <source>apt.conf.proxy-auth</source>
+        <destination>/etc/apt/apt.conf</destination>
+    </file>
+
+    <file runas="root">
+        <source>shellProxy.proxy-auth</source>
+        <destination>/etc/environment</destination>
+    </file>
+    -->
+    <file runas="root">
+        <source>shellProxy.proxy-auth</source>
+        <destination>/etc/profile.d/setProxy.sh</destination>
+    </file>
+    <!-- git pour tous les utilisateurs du poste / "system" -->
+    <file runas="root">
+        <source>gitconfig.proxy-auth</source>
+	<destination>/etc/gitconfig</destination>
+    </file>
+    <!-- git pour l'utilisateur courant / "global" -->
+    <!--
+    <file>
+        <source>gitconfig.proxy</source>
+        <destination>~/.gitconfig</destination>
+    </file>
+    -->
+    <!-- Utilisé pour le montage d'un lecteur réseau windows sur le LAN de CD03-->
+    <file runas="root">
+        <source>windows-credentials.allier</source>
+        <destination>/home/shared/.windows-credentials</destination>
+    </file>
+    <file runas="root">
+        <source>fstab.allier</source>
+        <destination>/etc/fstab</destination>
+    </file>
+    <!-- Commande(s) à éxecuter ou à inclure -->
+    <command description="Paramètres de Dropbox" action="include" parametres="-set">dropboxProxy.py</command>
+    <command description="Proxy par GNOME 2-9">gsettings set org.gnome.system.proxy mode 'manual'</command>
+	<command>gsettings set org.gnome.system.proxy.http host PROXY_HOST</command>
+	<command>gsettings set org.gnome.system.proxy.http port PROXY_PORT</command>
+	<command>gsettings set org.gnome.system.proxy.http authentication-user PROXY_USER</command>
+	<command>gsettings set org.gnome.system.proxy.http authentication-password PROXY_PWD</command>
+	<command>gsettings set org.gnome.system.proxy.https host PROXY_HOST</command>
+	<command>gsettings set org.gnome.system.proxy.https port PROXY_PORT</command>
+	<command>gsettings set org.gnome.system.proxy ignore-hosts \"['localhost', '127.0.0.0/8', '::1', 'webmail.allier.fr', 'gestor-p-web0.cg03.local', 'segallier.intranet.cd03.fr', 'casarray.cg03.local', 'bpmt.cg03.local', 'organigramme.allier.fr' , 'no031.cg03.local', 'raspberry', 'nextcloud.allier.fr', 'bookstack.allier.fr' , 'oxyad-p-web0.cg03.local' , '*.cd03.fr']\"</command>
+    <command  description="Mount + Lecteur réseau CD03" runas="root">mount -a</command>
+</environment>

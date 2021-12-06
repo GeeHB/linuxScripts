@@ -1,0 +1,3 @@
+Le nombre d'enregsitrements retournés peut être modifiés par le script "03 - sizelimit.ldif".
+
+Attention : Apache Directory Studio introduit aussi une limite (à 1000) dans le sparamètres de la connexion

@@ -1,0 +1,94 @@
+Version 1.7.1
+    * 19 octobre 2020
+    - corrections mineures
+    + si pas d'IP ou 127.0.0.1 alors utilisation de l'environnement 'default' (si il existe)
+
+Version 1.6.6
+    * 16 octobre 2020
+    - corrections mineures (logs essentiellement)
+
+Version 1.6.5
+    * 19 mai 2020
+    + Bugs de régression
+    + Affichages plus explicites & corrections
+    + Pas d'historique au démarrage => archivage automatique
+    + Gestion des commandes plus sécurisée
+        + Reprise sur erreur
+        + Ajout de l'attribut parametres : contient la ligne de commande à passer en paramètre lors de l'appel
+    + Gestion de DropBox
+        + Gestion par un script en python !!!
+        + Récupération de stdout et des exceptions
+        + 1 unique script !
+
+Version 1.6.4
+    * 14 mai 2020
+    + Corrections diverses
+        + Bug de régression sur les paramètres de la ligne de commandes
+        + Encore de modifications des affichages ...
+
+Version 1.6.3
+    * 13 mai 2020
+    + Corrections diverses
+    + Modification des affichages
+    + Les fichiers "sources" et les "scripts" se trouvent dans un sous-dossier du dossier de l'application
+    + Gesstion de l'historique (fichiers avant la mise en place de l'outil)
+    + Ligne de commandes
+        + "-last" ou "-previous" : Affichage de la dernière configuration enregistrée
+        + "-save / -s" : Archivage des fichiers de configuration (non-encore sauvegardés) 
+        + "-restore / -r" : remise en place de tous les fichiers de configuration archivés
+        + "-clear" : Effacement des fichiers archivés
+    + Le nom des sous-dossiers (env.d, scripts, sources, ...) n'est plus paramétrable => deviennent des constantes
+        + Création de la variable HOMEDIR pour la tokénisation
+
+Version 1.6.2
+    * 12 mai 2020
+    + Version intermédiaire
+
+Version 1.6.1
+    * 11 mai 2020
+    + colorizer
+        + Le package termcolor n'est plus obligatoire !
+        + Ajout de la méthode colorizer::checkBoxLine (trace en mode case à cocher)
+    + Modification des affichages
+    + Enregistrement du nom de l'environnement
+        + Si l'environnement trouvé à déja été mis en place rien n'est fait
+    + Option "-f / -force" pour appliquer l'env. dans tous les cas
+
+Version 1.5.10
+    * 6 mars 2020
+    - Correction des affichages (utilisation des constantes globales)
+
+Version 1.5.9
+    * 5 mars 2020
+    - Corrections mineures des affichages
+    - Lancement automatique du script
+
+Version 1.5.8
+    * 3 mars 2020
+    + Corrections mineures
+    
+Version 1.5.7
+    * 3 mars 2020
+    + Corrections mineures
+    + Ajout de l'option "-c / -current" pour déterminer la configuration actuelle (proposée)
+    + Ajout d'un nombre de paramètres variable pour le parse de la ligne de commandes
+
+Version 1.5.6
+    + Correction de bugs mineurs
+    + Ajout de l'objet cmdLineParser
+
+Version 1.5.5
+    + Correction de bugs mineurs
+    + Ajout du paramètre -nc pour des affichages non colorés (utiles pour les logs)
+    + Nouvelle gestion de la ligne de commandes
+    + Ajout des objets colorizer, textColor et backColor pour la gestion de la colorisation (ou pas ...)
+
+Version 1.5.4
+    + Corrections mineures
+        + affichages
+        + cas d'erreur (fichiers source inexistants)
+    + Option -i[nfo] {name} pour obtenir des informations sur un environnement
+    + Suppression de certains affichages (utiliser -i pour avoir les infos ...)
+    + Les messages sont colorisés
+    + Changement de stratégie pour les affichages de messages d'erreur
+    + le login 'root' n'est plus sytématiquement obligatoire; tout dépend de l'action demandée

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<environment name="default" description="Configuration par défaut - pas de proxy">
+    <!-- pas de proxy -->
+    <proxy host="none"/>
+    <!-- Liste des comptes (autre que root) pour lesquels appliquer les modifications -->
+    <account>jhb</account>
+    <!-- Fichier(s) à générer / déplacer / copier / supprimer -->
+    <file runas="root">
+        <source>/etc/changeProxy/sources/dnf.conf.noproxy</source>
+        <destination>/etc/dnf/dnf.conf</destination>
+    </file>
+    <file runas="root">
+        <source>/etc/changeProxy/sources/wgetrc.noproxy</source>
+        <destination>/etc/wgetrc</destination>
+    </file>
+    <!-- Pour Raspberry PI-->
+    <!--
+    <file runas="root">
+        <destination>/etc/apt/apt.conf</destination>
+    </file>
+    <file runas="root">
+        <destination>/etc/environment</destination>
+    </file>
+    -->
+    <!-- Le fichier est supprimé : source = {} -->
+    <file runas="root">
+        <destination>/etc/profile.d/setProxy.sh</destination>
+    </file>
+    <!-- git pour le poste de travail / "system" -->
+    <file runas="root">
+        <source>gitconfig.noproxy</source>
+        <destination>/etc/gitconfig</destination>
+    </file>
+    <!-- git pour l'utilisateur courant / "global" -->
+    <!--
+    <file>
+        <source>gitconfig.noproxy</source>
+        <destination>~/.gitconfig</destination>
+    </file>
+    -->
+    <!-- Pas de lecteur réseau windows en dehors du CD03-->
+    <file runas="root">
+        <destination>/home/shared/.windows-credentials</destination>
+    </file>
+    <file runas="root">
+        <source>fstab.def</source>
+        <destination>/etc/fstab</destination>
+    </file>
+    <!-- Commande(s) à éxecuter (ou inclure)-->
+    <command description="Paramètres de Dropbox" action="include" parametres="-unset">dropboxProxy.py</command>
+    <command description="Proxy par GNOME">gsettings set org.gnome.system.proxy mode 'none'</command>
+    <command description="Mount" runas="root">mount -a</command>
+</environment>

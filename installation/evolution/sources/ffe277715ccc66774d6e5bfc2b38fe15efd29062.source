@@ -1,0 +1,26 @@
+[Data Source]
+DisplayName=Allier
+Enabled=true
+Parent=50be15526d6ad5b3d53c03c4ab1cef70dec9cd38
+
+[Refresh]
+Enabled=true
+IntervalMinutes=5
+
+[Mail Account]
+BackendName=ews
+IdentityUid=b266e86f85159664211ad132ed1834147372d5bd
+ArchiveFolder=
+NeedsInitialSetup=false
+
+[Exchange Web Services Folder]
+ChangeKey=
+Id=
+Foreign=false
+ForeignSubfolders=false
+ForeignMail=
+FreebusyWeeksBefore=1
+FreebusyWeeksAfter=5
+Public=false
+UsePrimaryAddress=false
+FetchGalPhotos=true

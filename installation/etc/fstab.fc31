@@ -1,0 +1,23 @@
+
+#
+# /etc/fstab
+# Created by anaconda on Thu Apr  4 10:30:36 2019
+#
+# Accessible filesystems, by reference, are maintained under '/dev/disk/'.
+# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
+#
+# After editing this file, run 'systemctl daemon-reload' to update systemd
+# units generated from this file.
+#
+UUID=f77e9f02-13cd-4b13-9b3a-c33f37436405 /                       ext4    defaults        1 1
+UUID=3EBB-4FD2          /boot/efi               vfat    umask=0077,shortname=winnt 0 2
+UUID=40521e3f-959d-4b5f-8c73-ed448369beb0 /home                   ext4    defaults        1 2
+UUID=7d0f1265-640c-4a30-a189-87f4f288ede1 /usr                    ext4    defaults        1 2
+UUID=bccece32-bb50-4f32-bf5b-356d8cc8af91 /var                    ext4    defaults        1 2
+UUID=00ebff3b-8fee-4d00-9ae4-93c316465ec5 swap                    swap    defaults        0 0
+
+# JHB - /var/www monté sur la carte SD externe sur la Surface 4 pro
+UUID=3bada7b5-f667-427b-9ed0-d00f24222ab6 /var/www		  ext4    defaults        0 2 
+
+# JHB - Partages Windows
+//150.1.10.34/dsun$    /home/jhb/shared/dsun    cifs    credentials=/home/jhb/shared/.windows-credentials    0

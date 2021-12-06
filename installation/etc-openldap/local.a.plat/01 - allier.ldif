@@ -1,0 +1,26 @@
+dn: dc=allier,dc=fr
+objectClass: top
+objectClass: dcObject
+objectclass: organization
+o: allier fr
+dc: allier
+
+dn: cn=manager,dc=allier,dc=fr
+objectClass: organizationalRole
+cn: manager
+description: LDAP Directory Manager
+
+dn: ou=comptes,dc=allier,dc=fr
+objectClass: top
+objectclass: organizationalUnit
+ou: comptes
+
+dn: uid=LecteurLDAP,ou=comptes,dc=allier,dc=fr
+uid: LecteurLDAP
+objectClass: top
+objectClass: person
+objectClass: organizationalPerson
+objectClass: inetOrgPerson
+sn: LecteurLDAP
+cn: Lecteur LDAP
+userPassword: {SSHA}Vo/4jegIY14iGPNqeC/PGCHnhAzxFYEI

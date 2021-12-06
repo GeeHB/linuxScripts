@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<environment name="default">
+    <!-- pas de proxy -->
+    <proxy host="none"/>
+    <!-- Liste des comptes (autre que root) pour lesquels appliquer les modifications -->
+    <account>jhb</account>
+    <!-- Fichier(s) à générer / déplacer / copier / supprimer -->
+    <file runas="root">
+        <destination>/etc/apt/apt.conf</destination>
+    </file>
+    <file runas="root">
+        <destination>/etc/environment</destination>
+    </file>
+    <file runas="root">
+	<source>/etc/changeProxy/sources/dhcpcd.conf.rasp.home</source>
+        <destination>/etc/dhcpcd.conf</destination>
+    </file>
+    <!-- Commande(s) à éxecuter (ou inclure)-->
+    <command desription="Relance de DHCPCDS - Adresse statique du poste">service dhcpcd restart</command>
+</environment>

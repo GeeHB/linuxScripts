@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<environment name="Allier" ip="150.">
+    <!-- Informations sur le proxy -->
+    <proxy host="150.1.10.121" port="3128">
+        <http protocol="http"/>
+        <authentication name="henry-barnaudiere.j" pwd="Junior_0300"/>
+        <https protocol="http"/>
+    </proxy>
+    <!-- Liste des comptes (autre que root) pour lesquels appliquer les modifications -->
+    <account>jhb</account>
+    <!-- Fichier(s) à générer / déplacer / copier / supprimer -->
+    <file runas="root">
+        <source>/etc/changeProxy/sources/apt.conf</source>
+        <destination>/etc/apt/apt.conf</destination>
+    </file>
+
+    <file runas="root">
+        <source>/etc/changeProxy/sources/environment.rasp</source>
+        <destination>/etc/environment</destination>
+    </file>
+    <file runas="root">
+	<source>/etc/changeProxy/sources/dhcpcd.conf.rasp.proxy</source>
+        <destination>/etc/dhcpcd.conf</destination>
+    </file>
+</environment>

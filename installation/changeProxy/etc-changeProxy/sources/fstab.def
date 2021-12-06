@@ -1,0 +1,16 @@
+
+#
+# /etc/fstab
+# Created by anaconda on Wed Oct 14 19:05:42 2020
+#
+# Accessible filesystems, by reference, are maintained under '/dev/disk/'.
+# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
+#
+# After editing this file, run 'systemctl daemon-reload' to update systemd
+# units generated from this file.
+#
+/dev/mapper/fedora_localhost--live-root /                       ext4    defaults        1 1
+UUID=72a99df3-7f5f-4358-beda-f1b0ce64c28e /boot                   ext4    defaults        1 2
+UUID=385E-E129          /boot/efi               vfat    umask=0077,shortname=winnt 0 2
+/dev/mapper/fedora_localhost--live-home /home                   ext4    defaults        1 2
+/dev/mapper/fedora_localhost--live-swap none                    swap    defaults        0 0

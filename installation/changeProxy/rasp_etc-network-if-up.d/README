@@ -1,0 +1,3 @@
+A  n'utiliser que si l'adresse est toujours dynanmique.
+
+Sinon, il faut appeler : sudo python3 /etc/changeProxy/changeProxy.py

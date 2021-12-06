@@ -1,0 +1,60 @@
+[Data Source]
+DisplayName=Allier
+Enabled=true
+Parent=50be15526d6ad5b3d53c03c4ab1cef70dec9cd38
+
+[Mail Composition]
+Bcc=henry-barnaudiere.j@allier.fr;
+Cc=
+DraftsFolder=folder://ffe277715ccc66774d6e5bfc2b38fe15efd29062/Brouillons
+ReplyStyle=attach
+SignImip=true
+TemplatesFolder=folder://local/Templates
+StartBottom=off
+TopSignature=on
+
+[Mail Identity]
+Address=henry-barnaudiere.j@allier.fr
+Aliases=
+Name=Jérôme Henry-Barnaudière
+Organization=Conseil Départemental de l'Allier
+ReplyTo=
+SignatureUid=9d15b0590b5f849bf96684534db70e2797dee769
+
+[Mail Submission]
+SentFolder=folder://ffe277715ccc66774d6e5bfc2b38fe15efd29062/%c3%89l%c3%a9ments%20envoy%c3%a9s
+TransportUid=0aac39916a618116ec10aee5da3d4033cc7e961e
+RepliesToOriginFolder=false
+UseSentFolder=true
+
+[Exchange Web Services Folder]
+ChangeKey=
+Id=
+Foreign=false
+ForeignSubfolders=false
+ForeignMail=
+FreebusyWeeksBefore=1
+FreebusyWeeksAfter=5
+Public=false
+UsePrimaryAddress=false
+FetchGalPhotos=true
+
+[Pretty Good Privacy (OpenPGP)]
+AlwaysTrust=false
+EncryptToSelf=true
+KeyId=
+SigningAlgorithm=
+SignByDefault=false
+EncryptByDefault=false
+PreferInline=false
+
+[Message Disposition Notifications]
+ResponsePolicy=never
+
+[Secure MIME (S/MIME)]
+EncryptionCertificate=
+EncryptByDefault=false
+EncryptToSelf=true
+SigningAlgorithm=
+SigningCertificate=
+SignByDefault=false

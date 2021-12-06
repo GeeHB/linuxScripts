@@ -1,0 +1,18 @@
+
+#
+# /etc/fstab
+# Created by anaconda on Wed May  6 12:04:53 2020
+#
+# Accessible filesystems, by reference, are maintained under '/dev/disk/'.
+# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info.
+#
+# After editing this file, run 'systemctl daemon-reload' to update systemd
+# units generated from this file.
+#
+/dev/mapper/JHB-root    /                       ext4    defaults        1 1
+UUID=f0eb307c-b8fb-4c3d-a52a-3e6b3b6cf424 /boot                   ext4    defaults        1 2
+UUID=E80E-6AB3          /boot/efi               vfat    umask=0077,shortname=winnt 0 2
+/dev/mapper/JHB-home    /home                   ext4    defaults        1 2
+/dev/mapper/JHB-usr     /usr                    ext4    defaults        1 2
+/dev/mapper/JHB-var     /var                    ext4    defaults        1 2
+/dev/mapper/JHB-swap    none                    swap    defaults        0 0

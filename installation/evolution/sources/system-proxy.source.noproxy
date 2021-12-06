@@ -1,0 +1,45 @@
+
+[Data Source]
+DisplayName=Default Proxy Settings
+DisplayName[ca]=Configuració predeterminada del servidor intermediari
+DisplayName[cs]=Výchozí nastavení proxy
+DisplayName[da]=Standardindstillinger for proxy
+DisplayName[de]=Standard-Proxy-Einstellungen
+DisplayName[el]=Προεπιλεγμένες ρυθμίσεις διαμεσολαβητή
+DisplayName[en_GB]=Default Proxy Settings
+DisplayName[es]=Configuración predeterminada del proxy
+DisplayName[fi]=Välityspalvelimen oletusasetukset
+DisplayName[fr]=Réglages par défaut du serveur mandataire
+DisplayName[fur]=Impostazions proxy predefinidis
+DisplayName[gl]=Preferencias do proxi por omisión
+DisplayName[hu]=Alapértelmezett proxybeállítások
+DisplayName[id]=Pengaturan Proksi Bawaan
+DisplayName[it]=Impostazioni proxy predefinite
+DisplayName[ko]=기본 프록시 설정
+DisplayName[lt]=Numatytieji tarpinio serverio nustatymai
+DisplayName[lv]=Noklusējuma starpnieka iestatījumi
+DisplayName[pl]=Domyślne ustawienia pośrednika
+DisplayName[pt_BR]=Configurações padrão de proxy
+DisplayName[sl]=Privzete nastavitve posredniškega strežnika
+DisplayName[sv]=Standardproxyinställningar
+DisplayName[tr]=Öntanımlı Vekil Ayarları
+Enabled=true
+Parent=
+
+[Proxy]
+Method=default
+IgnoreHosts=localhost;127.0.0.0/8;::1;casarray.cg03.local;
+AutoconfigUrl=
+FtpHost=
+FtpPort=0
+HttpAuthPassword=Capucine_5800
+HttpAuthUser=henry-barnaudiere.j
+HttpHost=150.1.10.121
+HttpPort=3128
+HttpUseAuth=true
+HttpsHost=150.1.10.121
+HttpsPort=3128
+HttspUseAuth=true
+HttpsAuthUser=henry-barnaudiere.j
+SocksHost=
+SocksPort=0

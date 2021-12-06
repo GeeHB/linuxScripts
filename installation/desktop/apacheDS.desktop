@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Exec=/home/jhb/ApacheDirectoryStudio/ApacheDirectoryStudio
+Name=Apache Directory Studio
+GenericName=Apache Directory Studio
+Icon=/home/jhb/ApacheDirectoryStudio/icon.xpm
+Encoding=UTF-8
+Type=Application
+Terminal=false

@@ -1,0 +1,4 @@
+dn: cn=config
+changetype: modify
+replace: olcSizeLimit
+olcsizeLimit: 5000

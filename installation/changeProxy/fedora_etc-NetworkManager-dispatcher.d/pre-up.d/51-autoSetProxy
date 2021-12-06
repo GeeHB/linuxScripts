@@ -1,0 +1,74 @@
+#!/usr/bin/bash
+#
+#   51-autoSetProxy
+# 
+#   Auteur : Jérôme Henry-Barnaudière / JHB
+#
+#   Version : 1.5.2
+#
+#   Date    : 27 novembre 2020
+#
+#   Description :   Mise en place ou retrait automatique du proxy en fonction du réseau
+#
+#	Ce script est appelé par NetworkManager (sous Fedora / RedHat / CentOS). 
+#	Il est à copier dans /etc/NetworkManager/dispatcher.d/pre-up.d
+#
+
+#
+#	!!!!!!!
+# Il ne sert à rien de vérifier l'action puisqu'elle sera toujours "pre-up"; c'est ecrit dans le nom du dossier
+#
+
+# Constantes de l'application
+SCRIPTNAME="51-autoSetProxy"
+SCRIPTVERSION="1.5.2"
+
+# Appel du script de mise en  place avec affichage en N&B
+PROXYSCRIPT="/etc/changeProxy/changeProxy.py -nc"
+LOGFILE="/var/log/changeProxy.log"
+
+# Interface(s) à prendre en compte séparée(s) par une virgule
+# toutes les autres interfaces seront ignorées
+# si non renseigné => toutes les interfaces seront prises en compte
+# 
+# VALIDINTERFACES="wlp2s0,eth0,eth2"
+# VALIDINTERFACES="wlp2s0"
+VALIDINTERFACES=""
+
+# Actions attendues
+VALIDACTION="pre-up"
+VALIDACTIONS="pre-up,up,down"
+
+# Script ...
+#
+
+# Lecture des variables d'environnement
+action="$NM_DISPATCHER_ACTION"
+interface="$DEVICE_IFACE"
+
+# Dans un premier temps on vérifie que le nom de l'interface est renseigné
+if [ "${#interface}" -gt "0" ];then
+	# Puis on s'assure que l'action aussi existe
+	if [ "${#action}" -gt "0" ];then
+	    # On lance le script une fois que l'interface a été montée et si l'action est gérée
+		#actions=",$VALIDACTIONS,"
+		if [ "$action" = "$VALIDACTION" ];then
+		#if ["$action" == *"$actions"* ]; then
+			
+			# L'interface doit être gérée par le script (ou aucune ne particulier) !
+			valid=",$VALIDINTERFACES,"
+			if [[ -z "$VALIDINTERFACES" || "$valid" == *"$interface"* ]]; then
+				time=$( date '+%Y/%m/%d-%H:%M:%S')
+					echo "$time >>>> $SCRIPTNAME - version $SCRIPTVERSION" >> $LOGFILE
+				echo "Démarrage de l'interface '$interface'" >> $LOGFILE
+
+					# Appel du script en tant que root !!!!
+					python3 $PROXYSCRIPT >> $LOGFILE
+
+					# Fin - On ajoute une dernière ligne (avec la date et l'heure)
+					time=$( date '+%Y/%m/%d-%H:%M:%S')
+					echo "$time  <<<< $SCRIPTNAME" >> $LOGFILE
+			fi
+		fi
+    fi
+fi

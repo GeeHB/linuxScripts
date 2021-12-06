@@ -1,0 +1,34 @@
+#!/bin/sh
+#
+#   changeProxy
+# 
+#   Auteur : JHB
+#
+#   Version : 1.1.5
+#
+#   Date    : 16 janvier 2020
+#
+#   Description :   Mise en place ou retrait automatique du proxy en fonction du réseau
+#
+#                   Il est à copier dans /etc/network/if-up.d
+#
+
+# Constantes de l'application
+##
+PROXYSCRIPT="/etc/changeProxy/changeProxy.py"
+LOGFILE="/var/log/changeProxy.log"
+
+# Script ...
+#
+time=$( date '+%Y/%m/%d-%H:%M:%S')
+echo "$time >>>> -changeProxy" >> $LOGFILE
+
+# On laisse le temps aux interfaces de se monter
+sleep 5
+
+# Appel du script en tant que root !!!!
+python3 $PROXYSCRIPT >> $LOGFILE
+
+# Fin - On ajoute une dernière ligne (avec la date et l'heure)
+time=$( date '+%Y/%m/%d-%H:%M:%S')
+echo "$time  <<<< - changeProxy" >> $LOGFILE

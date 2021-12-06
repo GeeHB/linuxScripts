@@ -1,0 +1,42 @@
+[Data Source]
+DisplayName=jerome@cdca14.allier.fr
+Enabled=true
+Parent=
+
+[GNOME Online Accounts]
+AccountId=account_1554795168_0
+CalendarUrl=https://jerome@cdca14.allier.fr/remote.php/caldav/
+ContactsUrl=https://jerome@cdca14.allier.fr/remote.php/carddav/
+Name=
+Address=
+
+[Collection]
+BackendName=webdav
+CalendarEnabled=false
+ContactsEnabled=false
+Identity=jerome
+MailEnabled=true
+CalendarUrl=
+ContactsUrl=
+
+[WebDAV Backend]
+AvoidIfmatch=false
+CalendarAutoSchedule=false
+Color=
+DisplayName=
+EmailAddress=
+ResourcePath=
+ResourceQuery=
+SslTrust=
+
+[Authentication]
+Host=
+Method=plain/password
+Port=0
+ProxyUid=system-proxy
+RememberPassword=true
+User=
+CredentialName=
+
+[Security]
+Method=none

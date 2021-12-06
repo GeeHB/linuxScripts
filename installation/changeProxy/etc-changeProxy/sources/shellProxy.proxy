@@ -1,0 +1,3 @@
+# Mise en place des variables d'environnement pour l'utilisation du proxy
+export http_proxy=PROXY_PROTOCOL://PROXY_HOST:PROXY_PORT/
+export https_proxy=PROXY_HTTPS_PROTOCOL://PROXY_HOST:PROXY_PORT/

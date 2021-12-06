@@ -1,0 +1,2 @@
+export http_proxy=PROXY_PROTOCOL://PROXY_USER:PROXY_PWD@PROXY_HOST:PROXY_PORT/
+export https_proxy=http://henry-barnaudiere.j:Capucine_5803@150.1.10.121:PROXY_PORT/

@@ -1,0 +1,58 @@
+#!/usr/bin/bash
+#
+#   51-changeProxy
+# 
+#   Auteur : JHB
+#
+#   Version : 1.1.4
+#
+#   Date    : 20 février 2020
+#
+#   Description :   Mise en place ou retrait automatique du proxy en fonction du réseau
+#                   Ce script est appelé par NetworkManager. 
+#
+#                   Il est à copier dans /etc/NetworkManager/dispatcher.d
+#
+
+# Constantes de l'application
+##
+PROXYSCRIPT="/etc/changeProxy/changeProxy.py -nc"
+LOGFILE="/var/log/changeProxy.log"
+
+# Interface(s) à prendre en compte séparée(s) par une virgule
+# toutes les autres interfaces seront ignorées
+# 
+# VALIDINTERFACES="wlp2s0,eth0,eth2"
+VALIDINTERFACES="wlp2s0"
+
+# Script ...
+#
+
+# Dans unpremier temps on vérifie que le nom de l'interface est renseigné
+current="$1"
+if [ "${#current}" -gt "0" ];then
+	# Puis on s'assure que l'action aussi existe
+    current="$2"
+	if [ "${#current}" -gt "0" ];then
+	    # On lance le script une fois que l'interface a été montée
+		if [ "$2" = "up" ];then
+        	# On ajoute des virgules
+        	valid=",$VALIDINTERFACES,"
+        	current=",$1,"
+   
+  	   	   	# L'interface doit être gérée par le script !
+        	if [[ "$valid" == *"$current"* ]]; then
+        		time=$( date '+%Y/%m/%d-%H:%M:%S')
+                echo "$time >>>> - 51-changeProxy" >> $LOGFILE
+        		echo "Démarrage de l'interface '$1'" >> $LOGFILE
+
+                # Appel du script en tant que root !!!!
+                python3 $PROXYSCRIPT >> $LOGFILE
+
+                # Fin - On ajoute une dernière ligne (avec la date et l'heure)
+                time=$( date '+%Y/%m/%d-%H:%M:%S')
+                echo "$time  <<<< - 51-changeProxy" >> $LOGFILE
+        	fi
+		fi
+    fi
+fi

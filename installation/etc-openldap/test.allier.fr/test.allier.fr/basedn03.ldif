@@ -1,0 +1,12 @@
+dn: dc=allier,dc=fr
+objectClass: top
+objectClass: dcObject
+objectclass: organization
+o: allier fr
+dc: allier
+
+dn: cn=manager,dc=allier,dc=fr
+objectClass: organizationalRole
+cn: manager
+description: LDAP Directory Manager
+

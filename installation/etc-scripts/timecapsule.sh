@@ -4,7 +4,7 @@
 #
 #   par Jérôme Henry-Barnaudière
 #
-#   Version :   2.0.1
+#   Version :   2.0.2
 #
 #   Date    :   08/01/2022
 #
@@ -12,8 +12,8 @@
 #
 #   Remarques : 
 #
-#           Basé sur tc.sh - qui fonctionne avec un "vieux" kernel - et
-#           timecapsule.old.sh qui est lent et ne fonctionne pas tout le temps ...
+#           Basé sur 'tc.sh', qui fonctionne avec un "vieux" kernel, 
+#           et 'timecapsule.old.sh' qui est lent et ne fonctionne pas tout le temps ...
 #
 
 #
@@ -21,12 +21,12 @@
 #
 
 # Ce script
-SCRIPT_NAME="timecapsule.sh"
+#SCRIPT_NAME="timecapsule.sh"
 
 # Informations sur la Timecapsule
 TC_HOST="192.168.1.21"
 TC_FOLDER="Data"
-TC_ACCOUNT="ouam"               # Ne sert absolument à rien
+#TC_ACCOUNT="ouam"               # Ne sert absolument à rien
 TC_PWD="Rougnou03200"
 
 # Point de "montage"
@@ -56,7 +56,9 @@ k=$(uname -r)
 pos=$(strpos "$k" "$VALID_KERNEL")
 if [ $pos = 0 ]; then
     # Tentative de création du lecteur
-    mount.cifs "//$TC_HOST/$TC_FOLDER" "$MOUNTED_FOLDER" -o password="/'$TC_PWD/'",sec=ntlm,uid=1000,vers=1.0
+    cmdParams="//$TC_HOST/$TC_FOLDER $MOUNTED_FOLDER -o password=$TC_PWD,sec=ntlm,uid=1000,vers=1.0"
+    #echo $cmdParams
+    mount.cifs $cmdParams
 else
     # Non !!!!
     echo "Cette version du kernel - $k - ne permet pas une connexion en SMB1.0"

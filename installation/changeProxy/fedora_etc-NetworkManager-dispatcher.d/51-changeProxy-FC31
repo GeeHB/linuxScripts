@@ -28,7 +28,7 @@ VALIDINTERFACES="wlp2s0"
 # Script ...
 #
 
-# Dans unpremier temps on vérifie que le nom de l'interface est renseigné
+# Dans un premier temps on vérifie que le nom de l'interface est renseigné
 current="$1"
 if [ "${#current}" -gt "0" ];then
 	# Puis on s'assure que l'action aussi existe

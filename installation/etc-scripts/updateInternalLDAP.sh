@@ -5,9 +5,9 @@
 #
 #   par Jérôme Henry-Barnaudière
 #
-#   Version 1.1.4
+#   Version 1.1.5
 #
-#   le 09/04/2021
+#   le 22/09/2022
 #
 #   Mise à jour de l'Annuaire local à partir d'une source au format LDIF
 #
@@ -19,7 +19,7 @@
 #               ./updateInternalLDAP.sh {source file} [{dest ou}] [-f]
 #
 #   Remarques :
-#                   slapadd -clv  {file} est utilisé pour l'insertion enmode verbose (-v)
+#                   slapadd -clv  {file} est utilisé pour l'insertion en mode verbose (-v)
 #
 
 #
@@ -29,7 +29,7 @@
 
 # Version du script
 SCRIPT_NAME="updateInternalLDAP.sh"
-SCRIPT_VERSION="1.1.4"
+SCRIPT_VERSION="1.1.5"
 
 # Ligne de commandes
 CMD_FORCE="-f"
@@ -202,9 +202,8 @@ if [ -f "$hashFile" ]; then
 	oldHash=$(hashFromFile "$hashFile")
 else
     # Pas de fichier => forcément bon ...
-    # on conserve son hash
-	echo "Pas d'ancien fichier de hash"
-	oldHash=newHash
+    echo "Pas d'ancien fichier de hash"
+	oldHash="0xAA"
 fi
 
 # Le fichier proposé est différent du dernier fichier importé

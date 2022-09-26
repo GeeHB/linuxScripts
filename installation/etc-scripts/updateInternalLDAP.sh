@@ -208,7 +208,7 @@ fi
 
 # Le fichier proposé est différent du dernier fichier importé
 if [ "$newHash" != "$oldHash" ]; then
-	echo "Les 2 'hashs' sont différents."
+	echo "Les 2 fichiers sont différents."
 
     # Suppression de l'ancien hash ...
     if [ -f "$hashFile" ]; then

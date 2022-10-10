@@ -5,9 +5,9 @@
 #
 #   par Jérôme Henry-Barnaudière
 #
-#   Version 1.0.1
+#   Version 1.0.2
 #
-#   le 23/09/2022
+#   le 10/10/2022
 #
 #   Mise à jour de l'Annuaire local à partir d'une source au format LDIF
 #
@@ -30,7 +30,7 @@
 
 # Version du script
 SCRIPT_NAME="updateOwnLDAPServer.sh"
-SCRIPT_VERSION="1.0.1"
+SCRIPT_VERSION="1.0.2"
 
 # Binaire pour la génération du fichier LDIF
 LDAP2FILE_BIN="/home/jhb/Nextcloud/ldapTools/ldap2File"
@@ -59,7 +59,7 @@ LDIF_FILE='/home/jhb/Nextcloud/ldapTools/outputs/annuaire.ldif'
 PREFIX='poste-'
 
 # Nombre de fichiers différents à conserver par dossier
-MAXFILES=5
+MAXFILES=3
 
 # Dossier(s) pour la sauvegarde sur le cloud
 CLOUDFOLDERS=('/home/jhb/Dropbox/Archives/LDAP' '/home/jhb/Nextcloud/projets/Annuaire/Archives/LDIF')
@@ -92,14 +92,14 @@ cleanFolder(){
         count=$((count-MAXFILES))    
         echo '    '$count' ancien(s) fichier(s) à supprimer'
 
-        index=0
+        fileIndex=0
         while read file; do
-            if [ "$index" -lt "$count" ]
+            if [ "$fileIndex" -lt "$count" ]
             then
                 echo '    '$file
                 rm $file
             fi
-            index=$((index+1))
+            fileIndex=$((fileIndex+1))
         done < $listFile
     else
         echo '    Pas de fichier à supprimer dans '$1
@@ -183,7 +183,7 @@ if [ $? = 0 ]; then
             echo '    Copie vers '$folder'/'$shortName
             
             # Copie ...
-            cp "$LDIF_GEN_SCRIPT" "$folder/$shortName"
+            cp "$LDIF_FILE" "$folder/$shortName"
 
             # Suppression(s)  
             cleanFolder ${CLOUDFOLDERS[$index]} 'ldif' $PREFIX

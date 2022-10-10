@@ -5,9 +5,9 @@
 #
 #   par Jérôme Henry-Barnaudière
 #
-#   Version 1.1.5
+#   Version 1.1.6
 #
-#   le 22/09/2022
+#   le 26/09/2022
 #
 #   Mise à jour de l'Annuaire local à partir d'une source au format LDIF
 #
@@ -29,7 +29,7 @@
 
 # Version du script
 SCRIPT_NAME="updateInternalLDAP.sh"
-SCRIPT_VERSION="1.1.5"
+SCRIPT_VERSION="1.1.6"
 
 # Ligne de commandes
 CMD_FORCE="-f"
@@ -208,7 +208,7 @@ fi
 
 # Le fichier proposé est différent du dernier fichier importé
 if [ "$newHash" != "$oldHash" ]; then
-	echo "Les 2 fichiers sont différents."
+	echo "Nouveaux mouvments détectés"
 
     # Suppression de l'ancien hash ...
     if [ -f "$hashFile" ]; then
@@ -252,7 +252,7 @@ if [ "$newHash" != "$oldHash" ]; then
     echo "    - Lancement de slapd"
     systemctl start slapd
 else
-    echo "Les fichiers de hash sont identiques. Pas d'import"
+    echo "Pas de nouveaux mouvements. Il n'y aura pas d'import"
 
     # Suppression du hash temporaire
     rm "$hashTemp"

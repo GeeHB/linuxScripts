@@ -5,7 +5,7 @@
 #
 #   par Jérôme Henry-Barnaudière
 #
-#   Version 1.0.2
+#   Version 1.0.3
 #
 #   le 10/10/2022
 #
@@ -30,7 +30,7 @@
 
 # Version du script
 SCRIPT_NAME="updateOwnLDAPServer.sh"
-SCRIPT_VERSION="1.0.2"
+SCRIPT_VERSION="1.0.3"
 
 # Binaire pour la génération du fichier LDIF
 LDAP2FILE_BIN="/home/jhb/Nextcloud/ldapTools/ldap2File"
@@ -56,7 +56,7 @@ LDIF_GEN_SCRIPT="/home/jhb/Nextcloud/ldapTools/CD03/Allier-LDIF.xml"
 LDIF_FILE='/home/jhb/Nextcloud/ldapTools/outputs/annuaire.ldif'
 
 # Prefixe pour le nom du fichier si sauvegardé dans le cloud
-PREFIX='poste-'
+PREFIX='own-'
 
 # Nombre de fichiers différents à conserver par dossier
 MAXFILES=3
@@ -160,37 +160,47 @@ fi
 
 # Génération du fichier LDIF
 $LDAP2FILE_BIN "$LDIF_GEN_SCRIPT"
-if [ $? = 0 ]; then
+
+# Récupération du code retour
+retCode=$?
+
+if [ $retCode -eq 0 ]; then
     
     # Pas d'erreur lors de la génération ...
     
     # Import du fichier => Mise à jour du serveur interne
     $LDAP_SCRIPT "$LDIF_FILE"
 
-    # Nombre de dossier destination dans le cloud
-    cloudFolders=${#CLOUDFOLDERS[@]}
-    echo '    '$cloudFolders' dossier(s) sur le cloud'
+    # Récupération du code retour
+    retCode=$?
 
-    # Copie dans le cloud et suppression des fichiers surnuméraires
-    if [ $cloudFolders -gt 0 ]
-    then
-        # Nom du fichier à générer
-        shortName=$PREFIX$( date '+%Y%m%d-%H%M' )'.ldif'
+    if [ $retCode -eq 0 ]; then
+    
+        # Nombre de dossier destination dans le cloud
+        cloudFolders=${#CLOUDFOLDERS[@]}
+        echo '    '$cloudFolders' dossier(s) sur le cloud'
 
-        index=0
-        while [ $index -lt $cloudFolders ]; do
-            folder=${CLOUDFOLDERS[$index]}
-            echo '    Copie vers '$folder'/'$shortName
-            
-            # Copie ...
-            cp "$LDIF_FILE" "$folder/$shortName"
+        # Copie dans le cloud et suppression des fichiers surnuméraires
+        if [ $cloudFolders -gt 0 ]
+        then
+            # Nom du fichier à générer
+            shortName=$PREFIX$( date '+%Y%m%d-%H%M' )'.ldif'
 
-            # Suppression(s)  
-            cleanFolder ${CLOUDFOLDERS[$index]} 'ldif' $PREFIX
-            
-            # Dossier suivant
-            index=$((index+1))
-        done
+            index=0
+            while [ $index -lt $cloudFolders ]; do
+                folder=${CLOUDFOLDERS[$index]}
+                echo '    Copie vers '$folder'/'$shortName
+                
+                # Copie ...
+                cp "$LDIF_FILE" "$folder/$shortName"
+
+                # Suppression(s)  
+                cleanFolder ${CLOUDFOLDERS[$index]} 'ldif' $PREFIX
+                
+                # Dossier suivant
+                index=$((index+1))
+            done
+        fi
     fi
 fi
 

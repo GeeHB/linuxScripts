@@ -5,9 +5,9 @@
 #
 #   par Jérôme Henry-Barnaudière
 #
-#   Version 1.1.6
+#   Version 1.1.7
 #
-#   le 26/09/2022
+#   le 10/10/2022
 #
 #   Mise à jour de l'Annuaire local à partir d'une source au format LDIF
 #
@@ -29,7 +29,7 @@
 
 # Version du script
 SCRIPT_NAME="updateInternalLDAP.sh"
-SCRIPT_VERSION="1.1.6"
+SCRIPT_VERSION="1.1.7"
 
 # Ligne de commandes
 CMD_FORCE="-f"
@@ -256,6 +256,9 @@ else
 
     # Suppression du hash temporaire
     rm "$hashTemp"
+
+    # Code retour particulier ...
+    exit 3
 fi
 
 # Fin

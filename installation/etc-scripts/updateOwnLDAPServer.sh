@@ -5,9 +5,9 @@
 #
 #   par Jérôme Henry-Barnaudière
 #
-#   Version 1.0.3
+#   Version 1.0.5
 #
-#   le 10/10/2022
+#   le 10/01/2023
 #
 #   Mise à jour de l'Annuaire local à partir d'une source au format LDIF
 #
@@ -30,7 +30,7 @@
 
 # Version du script
 SCRIPT_NAME="updateOwnLDAPServer.sh"
-SCRIPT_VERSION="1.0.3"
+SCRIPT_VERSION="1.0.5"
 
 # Binaire pour la génération du fichier LDIF
 LDAP2FILE_BIN="/home/jhb/Nextcloud/ldapTools/ldap2File"
@@ -62,7 +62,8 @@ PREFIX='own-'
 MAXFILES=3
 
 # Dossier(s) pour la sauvegarde sur le cloud
-CLOUDFOLDERS=('/home/jhb/Dropbox/Archives/LDAP' '/home/jhb/Nextcloud/projets/Annuaire/Archives/LDIF')
+#CLOUDFOLDERS=('/home/jhb/Dropbox/Archives/LDAP' '/home/jhb/Nextcloud/documents/3-projets/Annuaire/Archives/LDIF')
+CLOUDFOLDERS=('/home/jhb/Nextcloud/documents/3-projets/Annuaire/Archives/LDIF')
 
 #
 #   Quelques fonctions à usage interne

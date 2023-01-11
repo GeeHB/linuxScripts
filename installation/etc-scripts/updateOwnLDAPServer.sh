@@ -5,9 +5,9 @@
 #
 #   par Jérôme Henry-Barnaudière
 #
-#   Version 1.0.5
+#   Version 1.0.6
 #
-#   le 10/01/2023
+#   le 11/01/2023
 #
 #   Mise à jour de l'Annuaire local à partir d'une source au format LDIF
 #
@@ -30,7 +30,7 @@
 
 # Version du script
 SCRIPT_NAME="updateOwnLDAPServer.sh"
-SCRIPT_VERSION="1.0.5"
+SCRIPT_VERSION="1.0.6"
 
 # Binaire pour la génération du fichier LDIF
 LDAP2FILE_BIN="/home/jhb/Nextcloud/ldapTools/ldap2File"
@@ -92,7 +92,7 @@ cleanFolder(){
         # Nombre de fichier à supprimer
         count=$((count-MAXFILES))    
         echo '    '$count' ancien(s) fichier(s) à supprimer'
-
+$
         fileIndex=0
         while read file; do
             if [ "$fileIndex" -lt "$count" ]
@@ -122,12 +122,22 @@ strpos(){
   [[ "$x" = "$1" ]] && echo -1 || echo "${#x}"
 }
 
+# myecho
+#   Affichage en mode console avec date et heure
+#
+#   $1 : chaine à afficher
+#
+#   ret : aucun
+myecho(){
+    time=$( date '+%Y/%m/%d-%H:%M:%S')
+    echo "$time - $1"    
+}
+
 #
 #   Corps du script
 #
 
-time=$( date '+%Y/%m/%d-%H:%M:%S')
-echo "$time - Lancement de $SCRIPT_NAME - Version $SCRIPT_VERSION"
+myecho "Lancement de $SCRIPT_NAME - Version $SCRIPT_VERSION"
 
 # Toutes les IP du poste
 ips=$( hostname -I)
@@ -143,19 +153,19 @@ for localAddr in ${LAN_ADDR_START_WITH[*]}
 
 if [ $pos = -1 ]; then
     # Non
-    echo "Non connecté au LAN du CD03"
+    myecho "Non connecté au LAN du CD03"
     exit 1
 fi
 
-echo "Connecté au LAN CD03"
-#echo " IP : $ips"
+myecho "Connecté au LAN CD03"
+#myecho " IP : $ips"
 
 # Le binaire doit exister
 if [ -f "$LDAP2FILE_BIN" ]; then
-	echo "Binaire d'export au format LDIF : $LDAP2FILE_BIN"
+	myecho "Binaire d'export au format LDIF : $LDAP2FILE_BIN"
 
 else
-    echo "Erreur - Le binaire $LDAP2FILE_BIN n'existe pas"
+    myecho "Erreur - Le binaire $LDAP2FILE_BIN n'existe pas"
 	exit 1
 fi
 
@@ -179,7 +189,7 @@ if [ $retCode -eq 0 ]; then
     
         # Nombre de dossier destination dans le cloud
         cloudFolders=${#CLOUDFOLDERS[@]}
-        echo '    '$cloudFolders' dossier(s) sur le cloud'
+        myecho '    '$cloudFolders' dossier(s) sur le cloud'
 
         # Copie dans le cloud et suppression des fichiers surnuméraires
         if [ $cloudFolders -gt 0 ]
@@ -190,7 +200,7 @@ if [ $retCode -eq 0 ]; then
             index=0
             while [ $index -lt $cloudFolders ]; do
                 folder=${CLOUDFOLDERS[$index]}
-                echo '    Copie vers '$folder'/'$shortName
+                myecho '    Copie vers '$folder'/'$shortName
                 
                 # Copie ...
                 cp "$LDIF_FILE" "$folder/$shortName"
@@ -207,7 +217,6 @@ fi
 
 # Fin
 #
-time=$( date '+%Y/%m/%d-%H:%M:%S')
-echo "$time [$SCRIPT_NAME] - Fin des traitements"
+myecho "$time [$SCRIPT_NAME] - Fin des traitements"
 
 # EOF

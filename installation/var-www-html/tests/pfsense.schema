@@ -1,0 +1,42 @@
+##
+## pfsense.schema
+## 
+## Extension du schema OpenLDAP pour l'utilisation de PFSense
+##
+## JHB - 27/11/2017 - Creation
+##
+
+
+#############################################################
+##
+## Attributs
+##
+#############################################################
+
+#
+# Attribut ou::PFSenseMemberOf
+#
+#       DN des groupes dont l'utilisateur serait membre
+#
+#		Syntaxe : chaine UNICODE / multivaluee
+#
+attributetype ( 1.38401.1.1 NAME 'PFSenseMemberOf'
+				DESC 'DN du groupe dont l utilisateur est membre'
+				SYNTAX 1.3.6.1.4.1.1466.115.121.1.12)
+				
+
+#############################################################
+##
+## Objets
+##
+#############################################################
+
+#
+# Objet PFSenseUser
+#
+#
+objectclass ( 1.38401.2.1 NAME 'PFSenseUser'
+				DESC 'Utilisateur PFSense'
+				AUXILIARY
+				MAY ( PFSenseMemberOf ) )
+

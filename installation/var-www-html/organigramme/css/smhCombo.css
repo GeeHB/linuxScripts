@@ -1,0 +1,138 @@
+/* -----------------------------------------------------------------------------------------------------
+// --
+// --	Fichier :   smhCombo.css
+// --
+// --	Auteur :    JHB
+// --
+// --	Date :      08/01/2018
+// --
+// --	Version :   1.2.2
+// --
+// --   Description :   "Combo" des directions et services
+// --
+// -----------------------------------------------------------------------------------------------------*/
+
+
+/* Gestion des cases à cocher */
+div.smhDirPopUp input {
+  display: none;
+}
+div.smhDirPopUp input ~ .fa-caret-down {
+  display: none;
+}
+div.smhDirPopUp input:checked ~ .fa-caret-right {
+  display: none;
+}
+div.smhDirPopUp input:checked ~ .fa-caret-down {
+  display: inline;
+}
+
+/* Texte */
+div.smhDirValue,div.smhDirectionName,div.smhDirTitle{
+    /*
+    font: 0.8em arial, sans-serif;
+    */
+    font-family: PN_light,Arial,sans-serif;
+    font-size: 1.1em;
+    color: #333;
+    height: 22px;
+    width: 100%;
+    cursor: default;
+    position: relative;
+}
+div.smhDirValue:hover{
+    color: #000;
+    background-color: #c1d9ebc5;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    font-weight: 550;
+}
+
+/* Flèche vers le bas */
+div.smhDirTitleArrow{
+    position: absolute;
+    right: 6px;
+    top:0;
+    color: #2196F3;
+    visibility: hidden; /* par défaut cachée */    
+}
+
+/*
+div.smhDirTitleArrow:hover{
+    color: #2196F3;
+    z-index: top;
+}
+*/
+
+/* Les "boutons" */
+div.smhShowButton{
+    position: absolute;
+    top: 2px;
+    width: 14px;
+    font-size: 17px; 
+    text-align:top;
+    cursor: pointer;
+}
+
+/* Affichage du nom sélectionné */
+div.smhDirTitle{
+    /*color: rgba(0,0,0,0.9);*/
+    background-color: white;
+    color: #444;
+    font-family: Trebuchet MS, Tahoma, Verdana, Arial, sans-serif;
+    font-size: 13px;
+
+    overflow-y: hidden;
+    height: 18px;
+    padding-left: 4px;
+    padding-top: 2px;
+    padding-bottom: 1px;
+}
+
+div.smhDirTitle:hover{
+    border-color: #2196F3;
+    border-style:solid;
+    border-width:1px;
+    border-radius: 3px;
+    padding-left: 3px;
+    padding-top: 1px;
+    padding-bottom: 0px;
+    color: black;
+}
+
+/* Affichage du nom de l'OU */
+div.smhDirName{
+    position: absolute;
+    top: 2px;
+    left: 16px;
+    overflow: hidden;
+    height: 18px;
+}
+
+/* Fond transparent sous la pop-up */
+div.smhComboBackGround{
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;    /* Remplit la page */
+    height: 100%;
+    z-index: 0;
+    background-color: transparent;
+}
+
+/* La popup */
+div.smhDirPopUp{
+    /*left:327px;
+    top:28px;*/
+    z-index: 2;
+    height: 180px;
+    width:455px;
+    overflow:auto;
+    border-style:solid;
+    border-width:1px;
+    border-color:lightgrey;
+    background-color: white;
+    padding:2px;
+    position:fixed; 
+    display:none;
+}

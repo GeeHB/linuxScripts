@@ -1,0 +1,89 @@
+<?php
+// -----------------------------------------------------------------------------------------------------
+// --
+// --	ldapAgentsList.php
+// --
+// --	Auteur : JHB
+// --
+// --	Date : 18/08/2017
+// --
+// --	Version : 1.0.1
+// --
+// --   Description : Liste des agents d'une OU
+// --
+// --   Appel : {serveur}/ldapAgentsList.php?ou={DN de l'OU à analyser}
+// --
+// -----------------------------------------------------------------------------------------------------
+
+set_include_path("/var/www/html");
+
+require('sharedConsts.php');
+require('ldapConnection.php');
+?>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="/tests/ldapAgentsList.css" />
+<script>
+  function filterAgents() {
+    var input, filter, table, tr, td, i;
+    input = document.getElementById("agentSearch");
+    filter = input.value.toUpperCase();
+    table = document.getElementById("agentTable");
+    tr = table.getElementsByTagName("tr");
+    for (i = 0; i < tr.length; i++) {
+      td = tr[i].getElementsByTagName("td")[1];
+      if (td) {
+        if (td.innerHTML.toUpperCase().indexOf(filter) > -1) {
+          tr[i].style.display = "";
+        } else {
+          tr[i].style.display = "none";
+        }
+      }       
+    }
+  }
+</script>
+</head>
+<body>
+  <input type="text" id="agentSearch" onkeyup="filterAgents()" placeholder="Rechercher..." title="Prénom ou nom à rechercher">
+  <table id="agentTable">
+    <tr class="header">
+      <th style="width:30px;"></th>
+      <th>Prénom et Nom</th>
+    </tr>
+    <tr>
+      <td><img src="/ldap2dir/images/photos/acandy.jpg" height="24" width="18"></td>
+      <td>Germany</td>
+    </tr>
+    <tr>
+      <td>Berglunds snabbkop</td>
+      <td>Sweden</td>
+    </tr>
+    <tr>
+      <td>Island Trading</td>
+      <td>UK</td>
+    </tr>
+    <tr>
+      <td>Koniglich Essen</td>
+      <td>Germany</td>
+    </tr>
+    <tr>
+      <td>Laughing Bacchus Winecellars</td>
+      <td>Canada</td>
+    </tr>
+    <tr>
+      <td>Magazzini Alimentari Riuniti</td>
+      <td>Italy</td>
+    </tr>
+    <tr>
+      <td>North/South</td>
+      <td>UK</td>
+    </tr>
+    <tr>
+      <td>Paris specialites</td>
+      <td>France</td>
+    </tr>
+  </table>
+
+</body>
+</html>

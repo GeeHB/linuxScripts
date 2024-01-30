@@ -1,0 +1,61 @@
+* {
+  box-sizing: border-box;
+}
+
+#agentSearch {
+  background-image: url('/ldap2dir/images/default/searchicon.png');
+  background-position: 10px 12px;
+  background-repeat: no-repeat;
+  width: 100%;
+  font: 15px arial, sans-serif;
+  padding: 12px 20px 4px 40px;
+  border: 1px solid #ddd;
+  margin-bottom: 4px;
+}
+
+#agentList {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+#agentList li a {
+  border: 1px solid #ddd;
+  margin-top: -1px; /* Prevent double borders */
+  background-color: #f6f6f6;
+  padding: 6px;
+  text-decoration: none;
+  font: 15px arial, sans-serif;
+  color: black;
+  display: block
+}
+
+#agentList li a:hover {
+  background-color: #ddd;
+}
+
+#agentTable {
+  border-collapse: collapse;
+  width: 100%;
+  border: 1px solid #ddd;
+  font: 15px arial, sans-serif;
+}
+
+#agentTable tr.header{
+  background-color: #ddd;
+  font: 14px arial, sans-serif;
+}
+
+#agentTable th, #agentTable td {
+  text-align: left;
+  padding: 6px;
+}
+
+#agentTable tr {
+  border-bottom: 1px solid #ddd;
+   cursor: "hand";
+}
+
+#agentTable tr.header, #agentTable tr:hover {
+  background-color: #f1f1f1;
+}

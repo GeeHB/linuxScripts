@@ -1,0 +1,146 @@
+/* -----------------------------------------------------------------------------------------------------
+// --
+// --	Fichier :   login.css
+// --
+// --	Auteur :    Amar Abou-Jaoude & JHB
+// --
+// --	Date :      21/09/2017
+// --
+// --	Version :   1.0.1
+// --
+// --   Description :   Styles pour l'authentification
+// --
+// -----------------------------------------------------------------------------------------------------*/
+
+.login-window{
+    position: absolute;
+    top:30px;
+    left: 0;
+    right: 0;
+    width: 250px;
+    margin: auto;
+    padding : 2em 4em 2em 4em;
+    border-radius : 7%;
+    border-style : solid;
+    border-width : 0.5em;
+    border-color : #1a2085;
+    text-align : center;
+    background-color : #eee;
+}
+
+.icon-user{
+    font-size : 1000%;
+    color : #1a2085;
+    text-align : center;
+}
+
+.login-password{
+    margin-top: 1em;
+    margin-bottom: 10px;
+}
+
+.connection{
+    margin-top: 2em;
+}
+
+.deco{
+    color : #900;
+    margin-top : 10px;
+    margin-bottom : 5px;
+}
+
+input[type=submit] {
+    background-color: #ddffdd;
+    color: #4CAF50;
+    padding: 4px 20px;
+    border: none;
+    border: 1px solid #4CAF50;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+input[type=text], input[type=password] {
+    width: 85%;
+}
+
+input[type=submit]:hover {
+    background-color: #45a049;
+    color: white;
+}
+
+/* Bouton pour le retour à l'organigramme */
+.loginToolbar{
+    position: fixed;
+    bottom:30px;
+    left: 30px;
+}
+
+.backButton {
+    background-color: #e7f3fe;
+    color: #2196F3;
+    padding: 4px 10px;
+    border: 1px solid #2196F3;
+    border-radius: 4px;
+    width: 80px;
+    cursor: pointer;
+    transition: all 0.5s;
+  }
+  
+  .backButton span {
+    cursor: pointer;
+    display: inline-block;
+    position: relative;
+    transition: 0.5s;
+  }
+  
+  .backButton span:before {
+    content: '\00ab';
+    position: absolute;
+    opacity: 0;
+    top: 0;
+    left: -10px;
+    transition: 0.5s;
+  }
+  
+  .backButton:hover {
+    background-color: #2196F3;
+    color: white;
+  }
+
+  .backButton:hover span {
+    padding-left: 10px;
+  }
+  
+  .backButton:hover span:before {
+    opacity: 1;
+    left: 0;
+  }
+
+/* Les zones de saisie */
+input[type=text], input[type=email], textarea, select {
+    width: 100%; /* Full width */
+    padding: 4px; /* Some padding */ 
+    border: 1px solid #ccc; /* Gray border */
+    border-radius: 4px; /* Rounded borders */
+    box-sizing: border-box; /* Make sure that padding and width stays in place */
+    margin-top: 6px; /* Add a top margin */
+    margin-bottom: 16px; /* Bottom margin */
+    resize: none;
+}
+
+input[type=radio]{
+    border: 1px solid #ccc; /* Gray border */
+    border-radius: 4px; /* Rounded borders */
+    box-sizing: border-box; /* Make sure that padding and width stays in place */
+    font-family: PN_light,Arial,sans-serif;
+    font-size: 0.5em;
+}
+
+/* texte statique */
+label{
+    padding-top: 5px;
+    font-family: PN_light,Arial,sans-serif;
+    font-size: 1.0em;
+    font-weight: 200;
+    text-align: left;
+ }

@@ -1,0 +1,64 @@
+
+input {
+  display: none;
+}
+input ~ .fa-caret-down {
+  display: none;
+}
+input:checked ~ .fa-caret-right {
+  display: none;
+}
+input:checked ~ .fa-caret-down {
+  display: inline;
+}
+
+div.orgElem{
+    font: 15px arial, sans-serif;
+    color: #333;
+    height: 22px;
+    width: 100%;
+    cursor: default;
+    position: relative;
+}
+div.orgElem:hover{
+    color: #000;
+    background-color: #e8e8e8; /* Changement de couleur lors du passage de la souris */
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    font-weight: 550;
+}
+
+p{
+    margin: 0;
+}
+
+/* Les "boutons" */
+div.orgButton{
+    position: absolute;
+    top: 2px;
+    width: 14px;
+}
+
+/* Affichage du nom de l'OU */
+div.orgElemName{
+    position: absolute;
+    top: 0px;
+    left: 16px;
+    overflow: hidden;
+    height: 18px;
+}
+
+/* Accès aux propriétés d'une ou */
+div.orgElemProp{
+    position: absolute;
+    right: 10px;
+    top:0;
+    background-color: white;
+    visibility: hidden; /* par défaut caché */    
+}
+
+div.orgElemProp:hover{
+    color: blue;
+    background-color: #e8e8e8;
+    z-index: top;
+}
+

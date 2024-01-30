@@ -1,0 +1,235 @@
+/* Les cases à cocher sont invisibles .... */
+div.orgButton input {
+  display: none;
+}
+div.orgButton input ~ .fa-caret-down {
+  display: none;
+}
+div.orgButton input:checked ~ .fa-caret-right {
+  display: none;
+}
+div.orgButton input:checked ~ .fa-caret-down {
+  display: inline;
+}
+
+/* Nom de l'OU */
+div.orgElem{
+    font: 15px arial, sans-serif;
+    color: #333;
+    height: 22px;
+    width: 100%;
+    cursor: default;
+    position: relative;
+}
+div.orgElem:hover{
+    color: #000;
+    background-color: #e8e8e8; /* Changement de couleur lors du passage de la souris */
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    font-weight: 550;
+}
+
+p{
+    margin: 0;
+}
+
+/* Les "boutons" */
+div.orgButton{
+    position: absolute;
+    top: 2px;
+    width: 14px;
+}
+
+/* Affichage du nom de l'OU */
+div.orgElemName{
+    position: absolute;
+    top: 0px;
+    left: 16px;
+    overflow: hidden;
+    height: 18px;
+}
+
+/* Accès aux propriétés d'une ou */
+div.orgElemProp{
+    position: absolute;
+    right: 10px;
+    top:0;
+    background-color: white;
+    visibility: hidden; /* par défaut caché */    
+}
+
+div.orgElemProp:hover{
+    color: blue;
+    background-color: #e8e8e8;
+    z-index: top;
+}
+
+/*
+*	Gestion des panneaux
+*/
+
+/* customize borders to avoid double-borders around inner-layouts */
+.ui-layout-pane {
+    border:			0; /* override layout-default-latest.css */
+    border-top:		0px solid #BBB;
+    border-bottom:	1px solid #BBB;
+}
+.ui-layout-pane-north ,
+.ui-layout-pane-south {
+    border:			0px solid #BBB;
+    overflowa:		hidden;
+}
+.ui-layout-pane-west ,
+.ui-layout-pane-east {
+}
+.ui-layout-pane-center	{
+    border-left:	0;
+    border-right:	0;
+    }
+    .ldapAgentAttr {
+        border:		1px solid #BBB;
+    }
+
+/* add shading to outer sidebar-panes */
+.outer-west ,
+.outer-east {
+    background-color: #EEE;
+}
+.ldapOrgList ,
+.middle-east {
+    background-color: #F8F8F8;
+}
+
+/* remove padding & scrolling from panes that are 'containers' for nested layouts */
+.ldapRulerBk ,
+.ldapOUContent {
+    border:			0; /* cosmetic */
+    padding:		0;
+    overflow:		hidden;
+}
+
+/*
+    *	customize borders on panes/resizers to make pretty
+    */
+.ui-layout-pane-west		{ border-right:		0; }
+.ui-layout-resizer-west		{ border-left:		1px solid #BBB; }
+.ui-layout-pane-east		{ border-left:		0; }
+.ui-layout-resizer-east		{ border-right:		1px solid #BBB; }
+.ui-layout-pane-north		{ border-bottom:	0; }
+.ui-layout-resizer-north	{ border-top:		1px solid #BBB; }
+.ui-layout-pane-south		{ border-top:		0; }
+.ui-layout-resizer-south	{ border-bottom: 	1px solid #BBB; }
+/*
+    *	add borders to resizers when pane is 'closed'
+    *
+    *.ui-layout-resizer-closed	{ border:			1px solid #BBB; }
+    */
+/*
+    *	show both borders when the resizer is 'dragging'
+    */
+.ui-layout-resizer-west-dragging ,
+.ui-layout-resizer-east-dragging {
+    border-left:		1px solid #BBB;
+    border-right:		1px solid #BBB;
+}
+.ui-layout-resizer-north-dragging ,
+.ui-layout-resizer-south-dragging {
+    border-top:		1px solid #BBB;
+    border-bottom:	1px solid #BBB;
+}
+
+/* Recherche d'un agent dans la liste */
+#agentSearch {
+  background-image: url('/ldap2dir/images/default/searchicon.png');
+  background-position: 5px 8px;
+  background-size: 15px 15px;
+  background-repeat: no-repeat;
+  width: 200px;
+  font: 15px arial, sans-serif;
+  padding: 6px 10px 4px 24px;
+  border: 1px solid #ddd;
+  margin-bottom: 4px;
+}
+
+/*
+    Liste des agents
+*/
+
+#ldapAgents {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+#agentTable {
+  border-collapse: collapse;
+  width: 100%;
+  border: 1px solid #ddd;
+  font: 15px arial, sans-serif;
+}
+
+#agentTable tr.header{
+  background-color: #ddd;
+  font: 14px arial, sans-serif;
+}
+
+#agentTable th, #agentTable td {
+  text-align: left;
+  padding: 6px;
+}
+
+#agentTable tr {
+  border-bottom: 1px solid #ddd;
+   cursor: "hand";
+}
+
+#agentTable tr.header, #agentTable tr:hover {
+  background-color: #f1f1f1;
+}
+
+#agentTable {
+  border-collapse: collapse;
+  width: 100%;
+  border: 1px solid #ddd;
+  font: 15px arial, sans-serif;
+}
+
+#agentTable tr.header{
+  background-color: #ddd;
+  font: 14px arial, sans-serif;
+}
+
+#agentTable th, #agentTable td {
+  text-align: left;
+  padding: 6px;
+}
+
+#agentTable tr {
+  border-bottom: 1px solid #ddd;
+   cursor: "hand";
+}
+
+#agentTable tr.header, #agentTable tr:hover {
+  background-color: #f1f1f1;
+}
+
+div.ldapAgentToolBar{
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 38px;
+    overflow: auto;
+    z-index: 1 !important; 
+}
+
+div.ldapAgents{
+    position: absolute;
+    top: 38px;
+    right: 0;
+    width: 100%;
+    height: 335px;
+    overflow: auto;
+    padding: 2px;
+    font: 15px arial, sans-serif;
+}
+

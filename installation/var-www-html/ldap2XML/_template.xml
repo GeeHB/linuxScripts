@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ldap2File Version="1.1">
+	<!-- Fichier de sortie -->
+	<Fichier>
+		<Format Type="ODS" Modele="JHB-elegant1-alterne.ods">
+			<Nom>{filename}-%04d%02d%02d.ods</Nom>
+			<Destination Type="Windows">C:\ldapTools\output files</Destination>
+		</Format>
+		<!-- Par défaut tous les agents sont récupérés -->
+		<!-- il est possible de limiter la recherche et de classer les résultats en onglets -->
+		<Recherche>
+			<!-- 'Nom' de la racine de la recherche -->
+			<Critere>{dirname}</Critere>
+			<!-- Un onglet par SERVICE/DIRECTION/POLE -->
+			<!-- par défaut tous les agents sont ajoutés au même onglet -->
+			<Onglet>SERVICE</Onglet>
+		</Recherche>
+		
+		<!-- Entete du fichier de sortie -->
+		<Entete>
+				<Colonne Type="PRENOM" Largeur="3.3">Prénom</Colonne>
+				<Colonne Type="NOM" Largeur="3.5">Nom</Colonne>
+				<Colonne Type="TITRE" Largeur="3.83">Titre</Colonne>
+				<Colonne Type="FONCTION" Largeur="3.7">Description</Colonne>
+				<Colonne Type="MAIL" Lien="oui" Largeur="7.0">Adresse Mail</Colonne>
+				<Colonne Type="ALIAS" Lien="oui" Largeur="3.0">Autres Adresses</Colonne>
+				<Colonne Type="TEL">Num de téléphone</Colonne>
+				<Colonne Type="FAX" Largeur="2.2">Fax.</Colonne>
+				<Colonne Type="MANAGER">Responsable</Colonne>
+		</Entete>
+		<!-- Génération d'un onglet contenant l'organigramme hiérarchique -->
+		<Organigramme>
+			<!-- Basé sur le colonne MANAGER ou MANAGERS -->
+			<Type>MANAGER</Type>
+			<!-- Tous les managers, meme ceux déduit de la recherche -->
+			<!-- par exemple amar est déduit car il est le manager du manager du jhb qui lui est retourné par la requete -->
+			<!-- par defaut la valeur vaut 'oui' ie. tous les managers -->
+			<Complet>{showallmanagers}</Complet>
+			<!-- Affichage des decomptes des agents encadres -->
+			<!-- par defaut oui -->
+			<Details>{showdetails}</Details>
+			<!-- Nom de l'onglet contenant l'organigramme -->
+			<!-- par défaut 'Organigramme' -->
+			<Onglet>Organigramme Hiérarchique</Onglet>
+		</Organigramme>
+	</Fichier>
+</ldap2File>

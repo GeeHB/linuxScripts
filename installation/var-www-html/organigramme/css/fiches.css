@@ -1,0 +1,223 @@
+/* -----------------------------------------------------------------------------------------------------
+// --
+// --	fiches.css
+// --
+// --	Auteur : JHB
+// --
+// --	Date : 28/02/2018
+// --
+// --	Version : 3.0.1
+// --
+// --   Description :   Styles utilisés pour les formulaires et fiches faites en ligne
+// --
+// -----------------------------------------------------------------------------------------------------*/
+
+/* Autour de mon formulaire */
+.formContainer {
+    float:left;
+    width:100%;
+    border-radius: 5px;
+}
+
+/* Le texte déclinés en plusieurs tailles */
+.formText, .formSmallText, .formLargeText, .formTitleText, input[type=radio]+label, input[type=checkbox]+label{
+    font-family: PN_light,Arial,sans-serif;
+    font-size: 1.0em;
+    font-weight: 200;
+    text-align: left;
+}
+
+.formSmallText, input[type=radio]+label, input[type=checkbox]+label{
+    font-size: 0.8em;
+    vertical-align: text-top;
+}
+
+.formLargeText{
+    font-size: 1.2em;
+}
+
+.formTitleText{
+    font-size: 1.5em;
+}
+
+/* "tableau" d'entete */ 
+.formHeader {
+    display: table; /* Comme un tableau */
+    width:100%;
+    margin-left: 0px;
+    margin-top: 0px;
+    margin-bottom: 15px;
+}
+
+.headerBlock {
+    display: table-cell; /* comme un tableau ... */
+    height: 40px;
+    padding:5px;
+    border-width: 1px;
+    /*
+    border-color: #ccc;
+    border-style: solid none solid solid;
+    */
+    text-align: left;
+    vertical-align: middle;
+}
+
+/* Pied de page */
+.formFooter {
+    float:left;
+    width:98%;
+    border-radius: 5px;
+    background-color: #f2f2f2;
+    margin-left: 20px;
+    margin-bottom: 10px;
+}
+
+/* titre - catégorie */
+.titleLevel1 {
+    float:left;
+    width:90%;
+    padding-top: 20px;
+    text-transform: uppercase;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #777; 
+    margin-bottom: 8px;
+    margin-left: 20px;
+}
+
+.titleLevel2 {
+    float:left;
+    width:90%;
+    padding-top: 10px;
+    padding-bottom: 2px;
+    text-decoration: underline;
+    /*border-bottom: 1px solid #777; */
+    margin-top: 10px;
+    margin-bottom: 2px;
+    margin-left: 25px;
+}
+
+/* Les zones de saisie */
+input[type=text], input[type=email], textarea, select {
+    width: 100%;
+    padding: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    resize: none;
+}
+
+input[type=text]:hover:enabled, input[type=email]:hover:enabled, textarea:hover:enabled {
+    border-radius: 4px; /* Rounded borders */
+    border: 1px  solid grey;
+}
+
+/* texte statique */
+label{
+    padding-top: 5px;
+ }
+
+ 
+/* Liste des agents */
+.agentUL {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.agentUL li{
+    border: 1px solid #ddd;
+    margin-top: -1px;
+    background-color: #f6f6f6;
+    padding: 2px;
+    text-decoration: none;
+    font-size: 1em;
+    color: black;
+    display: block;
+    font-family: PN_light,Arial,sans-serif;
+    font-size: 1.0em;
+}
+
+.agentUL li:hover{
+    background-color: #A5CEEC;
+}
+
+/* deux "colonnes" */
+.columnLeft {
+    float: left;
+    width: 45%;
+    margin-left: 30px;
+}
+
+.columnRight {
+    float: right;
+    width: 45%;
+    padding-right: 28px;
+}
+
+/* Tout l'espace dispo */
+.fullLine {
+    float: left;
+    width: 95%;
+    padding-top: 4px;
+    margin-left: 28px;
+    padding-bottom: 4px;
+}
+
+/* un quart de la page */
+.quarterContainer{
+    display: table; /* Comme un tableau */
+    float:left;
+    padding-left:10px;
+}
+.quarter{
+    display: table-cell; /* comme un tableau ... */
+    width:50%;
+}
+
+@media (max-width: 640px) {
+    .columnLeft{
+        width: 95%;
+    }
+    .columnRight {
+        width: 95%;
+        float: left;
+        margin-left: 30px;
+    }
+}
+
+/* Photo du contact */
+.chip,.chip-nophoto {
+    display: inline-block;
+    padding: 0 25px;
+    height: 50px;
+    font-family: PN_light,Arial,sans-serif;
+    font-size: 1.0em;
+    font-weight: 250;
+    line-height: 50px;
+    border-radius: 35px;
+    background-color: #f1f1f1;
+    border-style: none;
+}
+
+.chip img {
+    float: left;
+    margin: 0 10px 0 -25px;
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    border-style: none;
+}
+
+.chip-nophoto img {
+    float: left;
+    margin: 0 10px 0 -25px;
+    height: 50px;
+    width: 50px;
+    border-style: none;
+}
+
+.sharedBackGround{
+    background-color: #f2f2f2;    
+}

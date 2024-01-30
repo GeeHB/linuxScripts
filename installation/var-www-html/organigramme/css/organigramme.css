@@ -1,0 +1,323 @@
+/* -----------------------------------------------------------------------------------------------------
+// --
+// --	Fichier :   organigramme.css
+// --
+// --	Auteur :    JHB
+// --
+// --	Date :      14/02/2018
+// --
+// --	Version :   3.0.1
+// --
+// --   Description :   Styles partagés pour l'application organigramme
+// --
+// -----------------------------------------------------------------------------------------------------*/
+
+/* Police de Google */
+/*@import "http://fonts.googleapis.com/css?family=Raleway";*/
+/* latin-ext */
+@font-face {
+    font-family: 'Raleway';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Raleway'), local('Raleway-Regular'), url(/fonts/yQiAaD56cjx1AooMTSghGfY6323mHUZFJMgTvxaG2iE.woff2) format('woff2');
+    unicode-range: U+0100-024F, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* latin */
+  @font-face {
+    font-family: 'Raleway';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Raleway'), local('Raleway-Regular'), url(/fonts/0dTEPzkLWceF7z0koJaX1A.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2212, U+2215;
+  }
+  
+
+
+.confirmBackground{
+    background-color : rgba(140, 140, 140, 0.40);
+    display: none;
+    z-index : 2 !important;
+    height : 100%;
+    width : 100%;
+    position : absolute;
+    top : 45px;
+    padding-top : 50px;
+}
+.confirmMsg{
+    margin-right : auto; 
+    margin-left : auto; 
+    border-radius : 5px; 
+    box-shadow: 3px 3px 2px #888; 
+    width : 500px; 
+    height : 70px; 
+    padding : 20px; 
+    border : 5px solid rgba(255, 157, 5, 0.75); 
+    background-color: rgba(230, 230, 230, 1); 
+    text-align: center; 
+    z-index : 2 !important;
+}
+.call-buttons{
+    width :150px; 
+    margin-left : auto; 
+    margin-right : auto; 
+    margin-top : 30px;
+}
+body{
+    font-size : 12px;
+}
+li{
+    color: #353535;
+    font-family: Trebuchet MS, Tahoma, Verdana, Arial, sans-serif;
+    font-size: 13px;
+    list-style-type: square;
+    list-style-position: outside;
+}
+.center-panel{
+    overflow: hidden; 
+    padding: 0px; 
+    margin: 0px; 
+    border: 0px;
+    z-index: -1 !important;
+}
+.image{
+    height: 6.5em; 
+    margin: 17px 10px 30px 30px; 
+    text-align: left; 
+    border: 6px solid; 
+    border-radius: 5px;
+}
+.icon {
+    font-size: 22px;
+}
+div.tb1 input{
+    margin: 0px 0px 0px 0px;
+    color: #444;
+    font-family: Trebuchet MS, Tahoma, Verdana, Arial, sans-serif;
+    font-size: 13px;
+}
+
+div.display-option input[type=submit]{
+    width: 80px;
+    height: 24px;
+    position: fixed;
+    right: 85px;
+    padding-left:0px;
+    padding-top:0px;
+    margin-left:0px;
+    margin-top:0px;
+}
+
+/***********************************************************************************************/
+/*************************************** BARRE D'OUTILS ****************************************/
+/***********************************************************************************************/
+
+.tb{
+    background-color: rgba(255, 157, 5, 0.75);
+    z-index: 1 !important; 
+    width: 100%;
+    height: 45px;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    box-shadow: 3px 3px 2px #888;
+    border-radius : 6px;
+}
+
+.tbTest{
+    background-color: red;
+    z-index: 1 !important; 
+    width: 100%;
+    height: 45px;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    box-shadow: 3px 3px 2px #888;
+    border-radius : 6px;
+}
+
+.tb1{
+/*         background-color : green; */
+    z-index: 2 !important;
+    position : fixed;
+    top: 2px;
+    left: 2px;
+    margin-left : 3px;
+    margin-top : 3px;
+    margin-right : 10px;
+    width: 300px;
+    height: 33px;
+    overflow: auto;
+    padding: 2px;
+    border-radius: 3px;
+}
+.tb2{
+/*         background-color : blue; */
+    z-index: 2 !important; 
+    position: fixed;
+    top: 2px;
+    left: 315px;
+    margin-left : 3px;
+    margin-top : 5px;
+    margin-right : 3px;
+    width: 510px;
+    height: 33px;
+    overflow: auto;
+    padding-left: 10px;
+}
+
+/* Affichage des messages */
+.statusButton{
+    display : block;
+    font-family: PN_light,Arial,sans-serif;
+    font-size: 1.3em;
+    z-index: 1 !important; 
+    position: fixed; 
+    top: 5px;
+    left: 680px;
+    margin-left : 3px;
+    margin-top : 3px;
+    margin-right : 3px;
+    width: 350px;
+    height: 28px;
+    overflow: auto;
+    text-align : center;
+    padding-top : 5px;
+}
+
+.show-button{
+    position : fixed;
+    top : 8px;
+    right : 170px;
+    font-size : 25px;
+    color : black;
+}
+
+.display-option{
+    margin : 10px;
+}
+
+/* Boutons génériques pour le menu */
+
+.menuIcon, .menuIcon a{
+    position : fixed;
+    cursor: default;
+    color: black;
+    font-size : 20px;
+    top : 10px;
+}
+.menuIcon:hover, .menuIcon a:hover, .formsIcon:hover, .tb1:hover{
+    color: #2196F3;
+}
+
+
+/*
+    Menu des formulaires
+*/
+
+/* Icone du menu déroulant */
+.formsIcon {
+    display: inline-block;
+    position : fixed;
+    top : 10px;
+    right : 47px;
+    font-size: 20px;
+}
+
+/* Ouverture lors du passage de la souris */
+.formsIcon:hover .formsMenu {
+    display: block;
+}
+
+.formsIcon:hover .bar1, .formsIcon:hover .bar2,.formsIcon:hover .bar3{
+    background-color: #2196F3;
+}
+
+/* Le menu ... */
+.formsMenu {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 210px;
+    top: 21px;
+    right: 0px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+/* Liens du menu déroulant */
+.formsMenu a {
+    color: black;
+    padding: 4px 6px;
+    text-decoration: none;
+    display: block;
+    font-family: PN_light,Arial,sans-serif;
+    font-size: 0.6em;
+}
+
+/* Sélection du menu déroulant */
+.formsMenu a:hover {
+    /*background-color: #f1f1f1*/
+    color: white;
+    background-color: #2196F3;
+    /*font-weight: bold;*/
+}
+
+/*
+    Gestion des affichages conditionnels
+*/
+.settingsIcon{
+    right : 78px;
+    font-size : 20px;
+}
+
+/* ouverture lors du passage de la souris */
+.settingsIcon:hover .settingsMenu {
+    display: block;
+}
+
+.settingsMenu {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 210px;
+    top: 21px;
+    right: 0px;
+    width : 300px;
+    background-color : #f1f1f1;
+    color: black;
+    padding: 4px 6px;
+    text-decoration: none;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    font-family: PN_light,Arial,sans-serif;
+    font-size: 0.6em;
+    vertical-align: text-top;
+}
+
+/* Bouton pour la connexion ou la deconnexion */
+.loginLogoutIcon{
+    font-size : 20px; 
+    position : fixed; 
+    top : 11px; 
+    right : 34px;
+}
+
+/* Séparateur dans le menu déroulant */
+.menuSeparator{
+    border-top:1px solid #ddd;
+}  
+
+/* Date et heure */
+div.dateAndTime
+{
+    z-index: 1 !important; 
+    position: fixed;
+    bottom: 30px;
+    left: 10px;
+    width: 350px;
+    height: 30px;
+    /*background-color: transparent;*/
+    opacity:0.5;
+    color: #888;
+    font-family: Trebuchet MS, Tahoma, Verdana, Arial, sans-serif;
+    font-size: 14px;
+}

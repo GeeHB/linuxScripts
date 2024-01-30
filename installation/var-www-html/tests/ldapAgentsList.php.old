@@ -1,0 +1,60 @@
+<?php
+// -----------------------------------------------------------------------------------------------------
+// --
+// --	ldapAgentsList.php
+// --
+// --	Auteur : JHB
+// --
+// --	Date : 18/08/2017
+// --
+// --	Version : 1.0.1
+// --
+// --   Description : Liste des agents d'une OU
+// --
+// --   Appel : {serveur}/ldapAgentsList.php?ou={DN de l'OU à analyser}
+// --
+// -----------------------------------------------------------------------------------------------------
+
+set_include_path("/var/www/html");
+
+require('sharedConsts.php');
+require('ldapConnection.php');
+?>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="/tests/ldapAgentsList.css" />
+  <script>
+  function filterAgents() {
+    var input, filter, ul, li, a, i;
+    input = document.getElementById("agentSearch");
+    filter = input.value.toUpperCase();
+    ul = document.getElementById("agentList");
+    li = ul.getElementsByTagName("li");
+    for (i = 0; i < li.length; i++) {
+        a = li[i].getElementsByTagName("a")[0];
+        if (a.innerHTML.toUpperCase().indexOf(filter) > -1) {
+            li[i].style.display = "";
+        } else {
+            li[i].style.display = "none";
+        }
+    }
+  }
+  </script>
+</head>
+<body>
+
+<input type="text" id="agentSearch" onkeyup="filterAgents()" placeholder="Rechercher..." title="Nom à rechercher">
+
+<ul id="agentList">
+  <li><a href="#">Adele</a></li>
+  <li><img src="/ldap2dir/images/photos/acandy.jpg" height="24" width="18"><a href="#">Agnes</a></li>
+  <li><a href="#">Billy</a></li>
+  <li><a href="#">Bob</a></li>
+   <li><a href="#">Calvin</a></li>
+  <li><a href="#">Christina</a></li>
+  <li><a href="#">Cindy</a></li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+/* -----------------------------------------------------------------------------------------------------
+// --
+// --	Fichier :   pdfLayout.css
+// --
+// --	Auteur :    JHB
+// --
+// --	Date :      19/09/2017
+// --
+// --	Version :   1.0.1
+// --
+// --   Description :   Version des styles pour la génération des pdf
+// --
+// -----------------------------------------------------------------------------------------------------*/
+
+/* Pas de culeur de fond pour les formulaires PDF */
+.sharedBackGround{
+    background-color: #ffffff;    
+}
+
+/* Le texte déclinés en plusieurs tailles */
+.formText, .formSmallText, .formLargeText, .formTitleText{
+    font-family: PN_light,Arial,sans-serif;
+    font-size: 15px;
+    font-weight: 200;
+    text-align: left;
+}
+
+.formSmallText{
+    font-size: 10px;
+}
+
+.formLargeText{
+    font-size: 18px;
+}
+
+.formTitleText{
+    font-size: 24px;
+    font-weight: 300;
+}
+
+
+/* Les cadres pour les signatures */
+.signatureContainer {
+    display: table; /* Comme un tableau */
+    width: 100%; 
+    margin-bottom: 15px;
+}
+
+.signatureBlock {
+    display: table-cell; /* comme un tableau ... */
+    width:25%;
+    height: 100px;
+    padding:5px;
+    border-width: 1px;
+    border-color: #ccc;
+    border-style: solid none solid solid;
+}

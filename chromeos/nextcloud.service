@@ -1,0 +1,10 @@
+[Unit]
+Description=Client de synchronisation Nextcloud par JHB
+[Service]
+Type=simple
+ExecStart=/usr/bin/nextcloud --background
+Restart=on-failure
+RestartSec=5s
+LimitNOFILE=65535:65535
+[Install]
+WantedBy=multi-user.target

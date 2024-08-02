@@ -13,3 +13,12 @@
     weekly
     create 0600 root root
 }
+
+/var/log/dCleaner.log {
+    missingok
+    notifempty
+    rotate 4
+    weekly
+    create 0600 jhb jhb
+}
+

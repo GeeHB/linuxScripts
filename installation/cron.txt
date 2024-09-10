@@ -1,0 +1,19 @@
+# >>>
+# >>>
+#
+# JHB - Nettoyage auto. de la partition
+#
+#	- Simulation d'un taux de remplissage de 78%
+#	- Toutes les 30 min. on s'assure que l'on ne sature pas la partition
+#	- Toutes les 2 heures la partition est à nouveau nettoyée à hauteur de 30% de ce qui reste de libre
+#
+# Vérification périodique que le dossier de 'padding' n'est pas trop volumineux
+0,24 * * * * /etc/scripts/dCleaner/dCleaner.py -fi 78 -l -a >> /var/log/dCleaner.log
+# Nettoyages quotidiens de la partition courante (3 itérations)
+12 */2 * * * /etc/scripts/dCleaner/dCleaner.py -fi 78 -i 3 -l >> /var/log/dCleaner.log
+# Nettoyage de la poubelle et du dossier téléchargement toutes les 2 heures
+36 */2 * * * /etc/scripts/dCleaner/dCleaner.py -np -c __trash__ "~/Téléchargements/temp" -d1 -r -l >> /var/log/dCleaner.log
+# Nettoyage du dossier de téléchargement de Tor
+48 * * * * /etc/scripts/dCleaner/dCleaner.py -np -c "~/.local/share/torbrowser/tbb/x86_64/tor-browser/Browser/Downloads" -d1 -r -l >> /var/log/dCleaner.log
+# <<<
+# <<<

@@ -4,20 +4,20 @@
 #
 #	Auteur	: JHB
 #
-# Date    : 3 avril 2023
+# 	Date    : 10 sept. 2024
 #
 #	Description	: Suppression d'un noyau
 #
 #	Remarques : Le script doit être lancé par root 
 #
-# Dépendances : charmbracelet::gum - brew install gum
+# 	Dépendances : charmbracelet::gum - brew install gum
 #
 
 #
 # Constantes de l'application
 #
 APP_NAME="rmkernel.sh"
-APP_VERSION="0.1.3"
+APP_VERSION="0.1.4"
 APP_AUTHOR="JHB"
 
 # Dossier(s) pour les kernel
@@ -28,7 +28,7 @@ LIB_FOLDER="/usr/lib/modules"
 
 # Fichier utilisé pour générer la liste des kernels installés
 # autres que le noyau en-cours d'utilisation
-TEMPFILE="./.kernels.txt"
+TEMPFILE="/etc/scripts/.kernels.txt"
 
 # Ne pas supprimer à partir d'un de ces kernels
 FORBIDDEN_KERNELS=("5.14.11")
@@ -118,57 +118,67 @@ if [ $(id -u) -ne 0 ]; then
   _exit "Le script doit être lancé par root" 1
 fi
 
-# Liste des kernels installés
-if [ $(_kernels $THISKERNEL $TEMPFILE) -eq 0 ]; then
-  _exit "Pas de noyau à supprimer" 1
-fi
+while true; do
+	# Liste des kernels installés
+	if [ $(_kernels $THISKERNEL $TEMPFILE) -eq 0 ]; then
+	  _exit "Pas de noyau à supprimer" 1
+	fi
 
-# Choix du noyau à supprimer
-KERNEL=$(gum choose  < "$TEMPFILE" )
-if [ ${#KERNEL} -gt 0 ]; then
-    gum confirm --affirmative="Oui" --negative="Annuler" "Suppression de $KERNEL" || _exit "Annulé" 1
-else
-    _exit "Annulé" 1
-fi
+	# Choix du noyau à supprimer
+	KERNEL=$(gum choose  < "$TEMPFILE" )
+	if [ ${#KERNEL} -gt 0 ]; then
+	    gum confirm --affirmative="Oui" --negative="Annuler" "Suppression de $KERNEL" || _exit "Annulé" 1
+	else
+	    _exit "Annulé" 1
+	fi
 
-# On continue
-_displayVariable "Suppression" $KERNEL
+	# On continue
+	_displayVariable "Suppression" $KERNEL
 
-pos=$(_strpos $KERNEL "-")
-if [ $pos -eq -1 ]; then
-  _exit "Erreur dans le nom du kernel" 2
-fi
+	pos=$(_strpos $KERNEL "-")
+	if [ $pos -eq -1 ]; then
+	  _exit "Erreur dans le nom du kernel" 2
+	fi
 
-# Desinstallation des paquets
-gum spin -s line --title "Retrait des paquets" -- dnf remove $KERNEL -y
+	# Desinstallation des paquets
+	gum spin -s line --title "Retrait des paquets" -- dnf remove $KERNEL -y
 
-# Nom court
-KERNELVER=${KERNEL#*-}
+	# Nom court
+	KERNELVER=${KERNEL#*-}
 
-# Suppression des fichiers "kernel"
-#
-folders=${#KERNEL_FOLDERS[@]}
-if [ $folders -gt 0 ]
-then
-    index=0
-    while [ $index -lt $folders ]; do
-      folder=${KERNEL_FOLDERS[$index]}
+	# Suppression des fichiers "kernel"
+	#
+	folders=${#KERNEL_FOLDERS[@]}
+	if [ $folders -gt 0 ]
+	then
+	    index=0
+	    while [ $index -lt $folders ]; do
+	      folder=${KERNEL_FOLDERS[$index]}
 
-      if [ -d $folder ]; then
-        cd $folder
-        rm -rf *-$KERNELVER*
-      fi
-      index=$((index+1))
-    done
-fi
-    
-## Suppression des librairies
-cd $LIB_FOLDER
-rm -rf $KERNELVER
+	      if [ -d $folder ]; then
+		cd $folder
+		rm -rf *-$KERNELVER*
+	      fi
+	      index=$((index+1))
+	    done
+	fi
+	    
+	## Suppression des librairies
+	cd $LIB_FOLDER
+	rm -rf $KERNELVER
 
-# Terminé ...
-echo "{{ Bold \"$KERNEL a été désinstallé avec succès\"}}" \ | gum format -t template
+	echo "{{ Bold \"$KERNEL a été désinstallé avec succès\"}}" \ | gum format -t template
+done
 
-gum confirm --affirmative="Reboot" --negative="Non" "Redémarrer le poste" && reboot 
+#gum confirm --affirmative="Reboot" --negative="Non" "Redémarrer le poste" && reboot 
+
+#while true; do
+     #if [ "$number" -le 4 ] || [ "$number" -ge 7 ]; then
+      #  echo "$number"
+    #else
+     #   echo "$number is greater than 4. Exit the loop."
+      #  break
+    #fi
+ #done
 
 # EOF

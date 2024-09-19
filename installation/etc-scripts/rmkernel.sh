@@ -4,7 +4,7 @@
 #
 #	Auteur	: JHB
 #
-# 	Date    : 10 sept. 2024
+# 	Date    : 19 sept. 2024
 #
 #	Description	: Suppression d'un noyau
 #
@@ -17,7 +17,8 @@
 # Constantes de l'application
 #
 APP_NAME="rmkernel.sh"
-APP_VERSION="0.1.4"
+APP_VERSION="0.1.5"
+APP_REL_DATE="19 sept. 2024"
 APP_AUTHOR="JHB"
 
 # Dossier(s) pour les kernel
@@ -93,7 +94,7 @@ _kernels(){
 # Script ....
 #
 
-echo "$APP_NAME version $APP_VERSION par $APP_AUTHOR"
+echo "$APP_NAME version $APP_VERSION du $APP_REL_DATE par $APP_AUTHOR"
 
 # Le noyau en-cours d'utilisation
 THISKERNEL=$(uname -r)

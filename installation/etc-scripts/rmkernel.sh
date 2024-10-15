@@ -1,10 +1,10 @@
 #!/bin/bash
 
-#             rmkernel.sh
+#       rmkernel.sh
 #
 #	Auteur	: JHB
 #
-# 	Date    : 19 sept. 2024
+# 	Date    : 15 oct. 2024
 #
 #	Description	: Suppression d'un noyau
 #
@@ -17,8 +17,8 @@
 # Constantes de l'application
 #
 APP_NAME="rmkernel.sh"
-APP_VERSION="0.1.6"
-APP_REL_DATE="27 sept. 2024"
+APP_VERSION="0.1.7"
+APP_REL_DATE="15 oct. 2024"
 APP_AUTHOR="JHB"
 
 # Dossier(s) pour les kernel
@@ -31,8 +31,8 @@ LIB_FOLDER="/usr/lib/modules"
 # autres que le noyau en-cours d'utilisation
 TEMPFILE="/etc/scripts/.kernels.txt"
 
-# Ne pas supprimer à partir d'un de ces kernels
-FORBIDDEN_KERNELS=("5.14.11")
+# Ces kernels ne doivent pas être supprimés
+UNDELETABLE_KERNELS=("5.14.11")
 
 #
 # Fonctions à usage interne
@@ -101,7 +101,7 @@ THISKERNEL=$(uname -r)
 
 # Lancement interdit à partir du noyau courant ?
 found=0
-for item in $FORBIDDEN_KERNELS
+for item in $UNDELETETABLE_KERNELS
 do
     if [ $(_strpos "$THISKERNEL" "$item" ) -ne -1 ]; then
         # Trouvé
@@ -130,7 +130,7 @@ while true; do
 	if [ ${#KERNEL} -gt 0 ]; then
 	    gum confirm --affirmative="Oui" --negative="Annuler" "Suppression de $KERNEL" || _exit "Annulé" 1
 	else
-	    _exit "Annulé" 1
+	    _exit "Terminé" 1
 	fi
 
 	# On continue
@@ -168,18 +168,7 @@ while true; do
 	cd $LIB_FOLDER
 	rm -rf $KERNELVER
 
-	echo "{{ Bold \"$KERNEL a été désinstallé avec succès\"}}\n" \ | gum format -t template
+	echo $'{{ Bold \"$KERNEL a été désinstallé avec succès\"}}\n' \ | gum format -t template
 done
-
-#gum confirm --affirmative="Reboot" --negative="Non" "Redémarrer le poste" && reboot 
-
-#while true; do
-     #if [ "$number" -le 4 ] || [ "$number" -ge 7 ]; then
-      #  echo "$number"
-    #else
-     #   echo "$number is greater than 4. Exit the loop."
-      #  break
-    #fi
- #done
 
 # EOF

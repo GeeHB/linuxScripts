@@ -17,8 +17,8 @@
 # Constantes de l'application
 #
 APP_NAME="rmkernel.sh"
-APP_VERSION="0.1.5"
-APP_REL_DATE="19 sept. 2024"
+APP_VERSION="0.1.6"
+APP_REL_DATE="27 sept. 2024"
 APP_AUTHOR="JHB"
 
 # Dossier(s) pour les kernel
@@ -168,7 +168,7 @@ while true; do
 	cd $LIB_FOLDER
 	rm -rf $KERNELVER
 
-	echo "{{ Bold \"$KERNEL a été désinstallé avec succès\"}}" \ | gum format -t template
+	echo "{{ Bold \"$KERNEL a été désinstallé avec succès\"}}\n" \ | gum format -t template
 done
 
 #gum confirm --affirmative="Reboot" --negative="Non" "Redémarrer le poste" && reboot 

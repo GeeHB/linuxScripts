@@ -4,11 +4,11 @@
 #
 #	Auteur	: JHB
 #
-# 	Date    : 6 nov. 2024
+# 	Date    : 2 dec. 2024
 #
 #	Description	: Suppression d'un noyau
 #
-#	Remarques : Le script doit être lancé par root 
+#	Remarques : Le script doit être lancé par root
 #
 # 	Dépendances : charmbracelet::gum - brew install gum
 #
@@ -17,8 +17,8 @@
 # Constantes de l'application
 #
 APP_NAME="rmkernel.sh"
-APP_VERSION="0.1.9"
-APP_REL_DATE="6 nov. 2024"
+APP_VERSION="0.2.1"
+APP_REL_DATE="2 dec. 2024"
 APP_AUTHOR="JHB"
 
 # Dossier(s) pour les kernel
@@ -33,6 +33,9 @@ TEMPFILE="/etc/scripts/.kernels.txt"
 
 # Ces kernels ne doivent pas être supprimés
 UNDELETABLE_KERNELS=("5.14.11")
+
+# Quitter l'application ...
+STR_APP_QUIT="Quitter"
 
 #
 # Fonctions à usage interne
@@ -66,7 +69,7 @@ _exit(){
 #   $1 : Nom du kernel courant
 #   $2 : Nom du fichier qui contiendra la liste
 #
-#   ret : Nombre de kernels trouvés
+#   ret : Nombre de kernels trouvés autres que le noyau en cours
 _kernels(){
   # Suppression du fichier temporaire
   if [ -e $2 ]; then
@@ -86,6 +89,9 @@ _kernels(){
           count=$((count+1))
       fi
   done
+
+  # Ajout de l'option de sortie
+  echo $STR_APP_QUIT >> "$TEMPFILE"
 
   echo $count
 }
@@ -127,10 +133,16 @@ while true; do
 
 	# Choix du noyau à supprimer
 	KERNEL=$(gum choose  < "$TEMPFILE" )
-	if [ ${#KERNEL} -gt 0 ]; then
-	    gum confirm --affirmative="Oui" --negative="Annuler" "Suppression de $KERNEL" || _exit "Annulé" 1
+
+	# Sortie de l'application ?'
+	if [ $(_strpos "$KERNEL" "$STR_APP_QUIT") = 0 ]; then
+	   _exit "Terminé" 1
 	else
-	    _exit "Terminé" 1
+    	if [ ${#KERNEL} -gt 0 ]; then
+    	    gum confirm --affirmative="Oui" --negative="Annuler" "Suppression de $KERNEL" || _exit "Annulé" 1
+    	else
+    	    _exit "Annulé" 2
+        fi
 	fi
 
 	# On continue
@@ -163,7 +175,7 @@ while true; do
 	      index=$((index+1))
 	    done
 	fi
-	    
+
 	## Suppression des librairies
 	cd $LIB_FOLDER
 	rm -rf $KERNELVER

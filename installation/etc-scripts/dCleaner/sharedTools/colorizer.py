@@ -10,6 +10,9 @@
 #
 #   Commentaire :  le module termcolor doit être installé (pip install termcolor)
 #
+#import sys
+
+COLORIZER_VERSION = "1.2.1"
 
 try :
     # Pour la coloration des sorties terminal
@@ -30,7 +33,7 @@ LOG_DATE_FORMAT_PID = f"{LOG_DATE_FORMAT}[{os.getpid()}] "
 
 # Messages d'erreur
 #
-MSG_NO_TERM_COLOR = "Attention - le package termcolor (python-termcolor) n'est pas installé"
+MSG_NO_TERM_COLOR = "Attention - le package termcolor (python-termcolor) n'est pas installé . Utilisez pip install termcolor"
 #MSG_NO_TERM_COLOR = "Warning - termcolor package (python-termcolor) is not installed"
 
 #
@@ -70,19 +73,19 @@ class textAttribute:
     UNDERLINE = SOULIGNE = "underline"
     BLINK = CLIGNOTANT = "blink"
     REVERSE = INVERSE = "reverse"
-    CONCELED = CACHE = "concealed"
+    CONCEALED = CACHE = "concealed"
 
 #
 #   colorizer  - Colorisation du texte
 #
 class colorizer:
-    
+
     colored_ = False       # Doit-on coloriser ?
 
     # Construction
     def __init__(self, colored = True, message = True):
-        self.setColorized(packageTermColor__ if None == colored else colored, message)
-                        
+        self.setColorized(packageTermColor__ if colored is None else colored, message)
+
     # Mise en place de la colorisation
     def setColorized(self, colored = True, message = None):
         self.colored_ = colored
@@ -91,19 +94,19 @@ class colorizer:
             self.colored_ = False
             if message is not None:
                 print(MSG_NO_TERM_COLOR)
-    
+
     # Formatage d'une ligne de texte
     #   Retourne la chaine complète
     def colored(self, text, txtColor = None, bkColor = None, formatAttr = None, datePrefix = False, addPID = False):
-        
+
         prefix = ""
         if datePrefix:
             # En mode log. on ajoute la date et l'heure
             today = datetime.now()
             prefix = today.strftime(LOG_DATE_FORMAT_PID if addPID else LOG_DATE_FORMAT)
-        
+
         # On colorise ou pas ...
-        return prefix + (colored(text, color=txtColor, on_color = bkColor, attrs = formatAttr) if True == self.colored_ else text)
+        return prefix + (colored(text, color=txtColor, on_color = bkColor, attrs = formatAttr) if True == self.colored_ else text)  # type: ignore
 
     # Début de ligne en mode [OK] / [KO]
     def checkBoxLine(self, checked = True, text = "", color = None, prefix = ""):
@@ -111,7 +114,7 @@ class colorizer:
         if True == checked:
             box+=self.colored("OK", textColor.VERT)
         else:
-            box+=self.colored("KO", textColor.ROUGE if color == None else color)
+            box+=self.colored("KO", textColor.ROUGE if color is None else color)
         box+="]"
         if len(text) > 0 :
             box+=" "

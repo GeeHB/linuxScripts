@@ -18,7 +18,6 @@ from basicFile import basicFile
 from basicFolder import basicFolder
 import fakeProgressBar
 from winTrashFolder import winTrashFolder
-from sharedTools.colorizer import textColor
 
 # Classe paddingFolder - un dossier de remplissage
 #
@@ -26,8 +25,21 @@ class paddingFolder(basicFolder):
     # Constructeur
     def __init__(self, options, pMaxSize = 0):
         # Initialisation de l'objet
-        files_ = 0  # Nombre de fichiers générés
+        self.files_ = 0  # Nombre de fichiers générés
         super().__init__(options, pMaxSize)
+
+        # Création de la barre (reèlle ou pas ...)
+        if self.options.verbose:
+            try:
+                from alive_progress import alive_bar as pBar
+                self.progressBar_ = pBar
+            except ImportError:
+                print(fakeProgressBar.MSG_NO_ALIVE_PROGRESS)
+                self.options.verbose = False
+
+        if not self.options.verbose:
+            from fakeProgressBar import fakeProgressBar as fakeBar
+            self.progressBar_ = fakeBar
 
     # Initalisation
     #  Retourne le tuple (booléen , message d'erreur)
@@ -46,7 +58,7 @@ class paddingFolder(basicFolder):
             # On essaye de le créer
             if self.create(self.options.folder_):
                 if self.options.verbose:
-                    print("Dossier crée avec succès")
+                    print(f"Dossier '{self.options.folder_} crée avec succès")
             else:
                 return False, f"Impossible de créer le dossier '{self.options.folder_}'"
 
@@ -93,10 +105,9 @@ class paddingFolder(basicFolder):
 
             if self.options.verbose:
                 try:
-                    from alive_progress import alive_bar as progressBar
                     barPos = 0  # Ou je suis ...
                     barMax = self.__convertSize2Progressbar(expectedFillSize * self.options.iterate_)
-                    with progressBar(barMax, title = "Ajouts: ", monitor ="{count} ko - {percent:.0%}", elapsed = "en {elapsed}",stats = False, monitor_end = "\033[2K", elapsed_end = None) as bar:
+                    with self.progressBar_(barMax, title = "Ajouts: ", monitor ="{count} ko - {percent:.0%}", elapsed = "en {elapsed}",stats = False, monitor_end = "\033[2K") as bar:
                          # Boucle de remplissage
                          while totalSize < expectedFillSize and cont:
                              # Création d'un fichier sans nom
@@ -119,25 +130,25 @@ class paddingFolder(basicFolder):
 
                     # Retrait de la barre de progression
                     print('\033[F', end='')
-                except ImportError as e:
-                    print("Le module 'alive_progress.alive_bar' n'a pu être importé")
+                except ImportError:
+                    print(fakeProgressBar.MSG_NO_ALIVE_PROGRESS)
                     self.options.verbose = False
+            else:
+                # sans barre de progression ...
+                while totalSize < expectedFillSize and cont:
+                    # Création d'un fichier sans nom
+                    bFile = basicFile(parameters = self.options, path = self.name, fName = None)
+                    bFile.create(maxFileSize = still)
+                    for fragment in bFile.create(maxFileSize = still) :
+                        totalSize+=fragment
+                        still-=fragment
 
-                    # sans barre de progression ...
-                    while totalSize < expectedFillSize and cont:
-                        # Création d'un fichier sans nom
-                        bFile = basicFile(parameters = self.options, path = self.name, fName = None)
-                        bFile.create(maxFileSize = still)
-                        for fragment in bFile.create(maxFileSize = still) :
-                            totalSize+=fragment
-                            still-=fragment
+                    # Un fichier de plus
+                    files+=1
 
-                        # Un fichier de plus
-                        files+=1
-
-                        # On attend ...
-                        if self.options.waitFiles_ > 0:
-                            self.wait(self.options.waitFiles_)
+                    # On attend ...
+                    if self.options.waitFiles_ > 0:
+                        self.wait(self.options.waitFiles_)
 
             offset = "\t " if iterate else ""
             print(f"{offset}Remplissage de {FSObject.size2String(totalSize / self.options.iterate_)} - {files} " + "fichiers crées" if files > 1 else f"{files} fichier crée")
@@ -155,103 +166,86 @@ class paddingFolder(basicFolder):
     #   iterate : Dans une boucle d'itérations ?
     #
     #   retourne True lorsque l'opération s'est déroulée correctement
-    def deleteFiles(self, count = 0, size = 0, iterate = False):
+    def deleteFiles(self, count = 0, size = 0, iterate = False) -> bool:
+        # if True == self.valid_ and (not 0 == count or not 0 == size):
+        if not self.valid_ or (0 == count and 0 == size):
+            return False
+
         tSize = 0
         tFiles = 0
 
-        if True == self.valid_:
-            # Il y a quelques choses à faire ....
-            if not 0 == count or not 0 == size:
 
-                if self.options.verbose:
-                    offset = "\t- " if iterate else ""
-                    if not 0 == size :
-                        print(f"{offset}Demande de suppression à hauteur de {FSObject.size2String(size)}")
-                    else:
-                        print(f"{offset}Demande de suppression de {FSObject.count2String('fichier', count)}")
+        offset = "\t- " if iterate else ""
+        if not 0 == size :
+            self.__tprint(f"{offset}Demande de suppression à hauteur de {FSObject.size2String(size)}")
+        else:
+            self.__tprint(f"{offset}Demande de suppression de {FSObject.count2String('fichier', count)}")
 
+        # Liste des fichiers du dossier
+        files = [ f for f in os.listdir(self.options.folder_) if os.path.isfile(os.path.join(self.options.folder_,f)) ]
 
-                # Liste des fichiers du dossier
-                files = [ f for f in os.listdir(self.options.folder_) if os.path.isfile(os.path.join(self.options.folder_,f)) ]
+        # On mélange la liste
+        random.shuffle(files)
 
-                # On mélange la liste
-                random.shuffle(files)
+        # Barre de progression
+        barPos = 0  # Là ou je suis ...
 
-                if self.options.verbose:
-                    try:
-                        from alive_progress import alive_bar as progressBar
-                    except ImportError as e:
-                        print("Le module 'alive_progress.alive_bar' n'a pu être importé")
-                        self.options.verbose = False
+        if not 0 == size :
+            # Suppression sur le critère de taille => on compte les ko
+            barMax = self.__convertSize2Progressbar(size * self.options.iterate_)
+            barMonitor = "{count} ko - {percent:.0%}"
+        else:
+            # On compte les fichiers
+            barMax = count
+            barMonitor = "{count} / {total} - {percent:.0%}"
 
-                if not self.options.verbose:
-                    from fakeProgressBar import fakeProgressBar as progressBar
+        with self.progressBar_(barMax, title = "Suppr: ", monitor = barMonitor, elapsed = "en {elapsed}", stats = False, monitor_end = "\033[2K", elapsed_end = None) as bar: # pyright: ignore[reportPossiblyUnboundVariable,reportArgumentType]
+            # Suppression des fichiers
+            try:
+                # Les fichiers du dossier
+                for file in files:
+                    bFile = basicFile(parameters = self.options, path = self.options.folder_, fName = file)
 
-                # Barre de progression
-                barPos = 0  # Là ou je suis ...
+                    # Suppression d'un fichier
+                    for frag in bFile.delete(True):
+                        if size:
+                            # Suppression sur critère de taille
+                            tSize += frag
+                            barInc = self.__convertSize2Progressbar(frag)
+                            if barInc > 0:
+                                # Ici on peut dépasser ...
+                                if (barPos + barInc) > barMax:
+                                    barInc = barMax - barPos
 
-                if not 0 == size :
-                    # Suppression sur le critère de taille => on compte les ko
-                    barMax = self.__convertSize2Progressbar(size * self.options.iterate_)
-                    barMonitor = "{count} ko - {percent:.0%}"
-                else:
-                    # On compte les fichiers
-                    barMax = count
-                    barMonitor = "{count} / {total} - {percent:.0%}"
+                                barPos += barInc
 
-                with progressBar(barMax, title = "Suppr: ", monitor = barMonitor, elapsed = "en {elapsed}", stats = False, monitor_end = "\033[2K", elapsed_end = None) as bar: # pyright: ignore[reportPossiblyUnboundVariable,reportArgumentType]
-                    # Suppression des fichiers
-                    try:
-                        # Les fichiers du dossier
-                        for file in files:
-                            bFile = basicFile(parameters = self.options, path = self.options.folder_, fName = file)
+                                # !!!
+                                if barInc:
+                                    bar(barInc)
 
-                            # Suppression d'un fichier
-                            for frag in bFile.delete(True):
-                                if size:
-                                    # Suppression sur critère de taille
-                                    tSize += frag
-                                    barInc = self.__convertSize2Progressbar(frag)
-                                    if barInc > 0:
-                                        # Ici on peut dépasser ...
-                                        if (barPos + barInc) > barMax:
-                                            barInc = barMax - barPos
+                    # Un fichier de moins
+                    tFiles+=1
 
-                                        barPos += barInc
+                    if 0 == size:
+                        # Suppression sur critère de nombre (de fichier)
+                        bar(1)
+                        barPos += 1
 
-                                        # !!!
-                                        if barInc:
-                                            bar(barInc)
+                    # Quota atteint
+                    if (count > 0 and tFiles >= count) or (size > 0 and tSize >= size):
+                        break
 
-                            # Un fichier de moins
-                            tFiles+=1
+                    # On attend ...
+                    self.wait(self.options.waitFiles_)
+            except KeyboardInterrupt:
+                print("Interruption de la suppression")
+                exit(1)
 
-                            if 0 == size:
-                                # Suppression sur critère de nombre (de fichier)
-                                bar(1)
-                                barPos += 1
-
-                            # Quota atteint
-                            if (count > 0 and tFiles >= count) or (size > 0 and tSize >= size):
-                                break
-
-                            # On attend ...
-                            self.wait(self.options.waitFiles_)
-                    except KeyboardInterrupt as kbe:
-                        print("Interruption de la suppression")
-                        exit(1)
-
-                        # Inutile ...
-                        return False
-
-                    # Retrait de la barre de progression
-                    if self.options.verbose:
-                        print('\033[F', end='')
+            # Retrait de la barre de progression
+            self.__tprint('\033[F', '')
 
         # Terminé
-        if self.options.verbose:
-            # Retrait de la barre de progression
-            print('\033[F', end='')
+        self.__tprint('\033[F', '')
 
         # Fin des traitements
         offset = "\t " if iterate else ""
@@ -276,13 +270,15 @@ class paddingFolder(basicFolder):
         count = 0   # Ce que j'ai effectivement supprimé ...
         if self.options.verbose:
             try:
-                from alive_progress import alive_bar as progressBar
-            except ImportError as e:
-                print("Le module 'alive_progress.alive_bar' n'a pu être importé")
+                from alive_progress import alive_bar as pBar
+                progressBar = pBar
+            except ImportError:
+                print(fakeProgressBar.MSG_NO_ALIVE_PROGRESS)
                 self.options.verbose = False
 
         if not self.options.verbose:
-            from fakeProgressBar import fakeProgressBar as progressBar
+            from fakeProgressBar import fakeProgressBar as fakeBar
+            progressBar = fakeBar
 
         # Vidage du dossier (sans récursivité)
         with progressBar(barMax, title = "Suppr: ", monitor = "{count} / {total} - {percent:.0%}", elapsed = "en {elapsed}", stats = False, monitor_end = "\033[2K", elapsed_end = None) as bar: # pyright: ignore[reportPossiblyUnboundVariable,reportArgumentType]
@@ -303,8 +299,7 @@ class paddingFolder(basicFolder):
                     bar()
 
         # Retrait de la barre de progression
-        if self.options.verbose:
-            print('\033[F', end='')
+        self.__tprint('\033[F', '')
 
         # Dossier vidé
         return count, ""
@@ -320,22 +315,10 @@ class paddingFolder(basicFolder):
         if fList is None or 0 == len(fList):
             return 0, 0, "Le paramètre 'fList' n'est pas renseigné" , True
 
-        # Ajout (ou pas) des barres de progression
-        if self.options.verbose:
-            try:
-                from alive_progress import alive_bar as progressBar
-            except ImportError as e:
-                print("Le module 'alive_progress.alive_bar' n'a pu être importé")
-                self.options.verbose = False
-
-        if not self.options.verbose:
-            from fakeProgressBar import fakeProgressBar as progressBar
-
-        if self.options.verbose:
-            print("Estimation de la taille totale de dossier à supprimer ou vider")
+        self.__tprint("Estimation de la taille totale de dossier à supprimer ou à vider")
 
         barMax = expectedFiles = expectedFolders = 0
-        with progressBar(title = "Taille", monitor = "", elapsed= "", stats = False, monitor_end = "\033[2K", elapsed_end = None) as bar: # pyright: ignore[reportPossiblyUnboundVariable,reportArgumentType]
+        with self.progressBar_(title = "Taille", monitor = "", elapsed= "", stats = False, monitor_end = "\033[2K", elapsed_end = None) as bar: # pyright: ignore[reportPossiblyUnboundVariable,reportArgumentType]
             for FSO in fList:
                 try:
                     ret = FSO.sizes(recurse = self.options.recurse)
@@ -346,44 +329,24 @@ class paddingFolder(basicFolder):
                     pass
 
         # Retrait de la barre de progression
-        if self.options.verbose:
-            print('\033[F', end='')
+        self.__tprint('\033[F', '')
 
         # Rien à faire ?
         if 0 == expectedFolders and 0 == expectedFiles:
             return 0, 0, "Rien à supprimer", False
 
-        print(f"A supprimer: {FSObject.size2String(barMax)} dans {FSObject.count2String('fichier', expectedFiles)} et {FSObject.count2String('dossier', expectedFolders)}.")
+        print(f"A supprimer: {FSObject.size2String(barMax)} dans {FSObject.count2String('fichier', expectedFiles)} et {FSObject.count2String('dossier', expectedFolders)}")
 
         # Nettoyage des dossiers
-        freed = barInc = barPos = deletedFolders = deletedFiles = 0
+        freed = barPos = deletedFolders = deletedFiles = 0
         barMax = self.__convertSize2Progressbar(barMax * self.options.iterate_)
-        with progressBar(barMax, title = "Suppr.", monitor = "{count} ko - {percent:.0%}", elapsed = "en {elapsed}", stats = False, monitor_end = "\033[2K", elapsed_end = None) as bar: # pyright: ignore[reportPossiblyUnboundVariable,reportArgumentType]
+        with self.progressBar_(barMax, title = "Suppr.", monitor = "{count} ko - {percent:.0%}", elapsed = "en {elapsed}", stats = False, monitor_end = "\033[2K", elapsed_end = None) as bar: # pyright: ignore[reportPossiblyUnboundVariable,reportArgumentType]
             for FSO in fList:
                 # Un dossier
                 if type(FSO) is basicFolder:
                     for isFile, fullName in FSO.browse(recurse = self.options.recurse, remove = self.options.cleanDepth_) :
                         if isFile:
-                            # Suppression du fichier
-                            bFile = basicFile(parameters = self.options)
-                            bFile.name = fullName
-                            for fragment in bFile.delete():
-                                freed+=fragment
-                                barInc = self.__convertSize2Progressbar(fragment)
-                                if barInc > 0:
-                                    if (barPos + barInc) > barMax:
-                                        barInc = barMax - barPos
-
-                                    barPos += barInc
-
-                                    # !!!
-                                    if barInc:
-                                        bar(barInc)
-
-                            if not bFile.success():
-                                sys.stderr.write(f"paddingFolder::cleanFolders - Erreur lors de la suppression itérative de '{fullName}'\n")
-                            else:
-                                deletedFiles += 1
+                            barPos, deletedFiles, freed = self.__deleteFileInFolder(fullName, bar, barPos, barMax, deletedFiles, freed)
                         else:
                             # Un dossier ...
                             if self.rmdir(fullName):
@@ -399,31 +362,13 @@ class paddingFolder(basicFolder):
                     else:
                         # Un simple fichier ?
                         if type(FSO) is basicFile:
-                            for fragment in FSO.delete():
-                                freed+=fragment
-                                barInc = self.__convertSize2Progressbar(fragment)
-                                if barInc > 0:
-                                    if (barPos + barInc) > barMax:
-                                        barInc = barMax - barPos
-
-                                    barPos += barInc
-
-                                    # !!!
-                                    if barInc:
-                                        bar(barInc)
-                            # Terminé
-                            if not FSO.success():
-                                sys.stderr.write(f"paddingFolder::cleanFolders - Erreur lors de la suppression du fichier '{FSO.name}'\n")
-                            else:
-                                deletedFiles += 1
+                            barPos, deletedFiles, freed = self.__deleteFile(FSO, bar, barPos, barMax, deletedFiles, freed)
 
             # Retrait de la barre
-            if self.options.verbose:
-                print('\033[F', end='')
+            self.__tprint('\033[F', '')
 
         print(f"Suppression de {FSObject.count2String('fichier', deletedFiles)} et de {FSObject.count2String('dossier', deletedFolders)}")
-        if freed > 0 :
-            print(f"{FSObject.size2String(int(freed/self.options.iterate_))} libérés")
+        print(f"{FSObject.size2String(int(freed/self.options.iterate_))} libérés")
 
         return deletedFiles, deletedFolders, "", False
 
@@ -458,5 +403,60 @@ class paddingFolder(basicFolder):
 
         # Pas sous Windows ...
         return False
+
+    # Affichage dans la console
+    #
+    def __tprint(self, text, endL = None):
+        if self.options.verbose:
+            print(text, end = endL)
+
+    # Suppression directe d'un fichier
+    #
+    def __deleteFile(self, FSO, bar, barPos, barMax, deletedFiles, freed):
+        for fragment in FSO.delete():
+            freed+=fragment
+            barInc = self.__convertSize2Progressbar(fragment)
+            if barInc > 0:
+                if (barPos + barInc) > barMax:
+                    barInc = barMax - barPos
+
+                barPos += barInc
+
+                # !!!
+                if barInc:
+                    bar(barInc)
+        # Terminé
+        if not FSO.success():
+            sys.stderr.write(f"paddingFolder::cleanFolders - Erreur lors de la suppression du fichier '{FSO.name}'\n")
+        else:
+            deletedFiles += 1
+
+        return barPos, deletedFiles, freed
+
+
+    # Suppression d'un fichier dans un dossier à supprimer ...
+    #
+    def __deleteFileInFolder(self, fullName, bar, barPos, barMax, deletedFiles, freed):
+        bFile = basicFile(parameters = self.options)
+        bFile.name = fullName
+        for fragment in bFile.delete():
+            freed+=fragment
+            barInc = self.__convertSize2Progressbar(fragment)
+            if barInc > 0:
+                if (barPos + barInc) > barMax:
+                    barInc = barMax - barPos
+
+                barPos += barInc
+
+                # !!!
+                if barInc:
+                    bar(barInc)
+
+        if not bFile.success():
+            sys.stderr.write(f"paddingFolder::cleanFolders - Erreur lors de la suppression itérative de '{fullName}'\n")
+        else:
+            deletedFiles += 1
+
+        return barPos, deletedFiles, freed
 
 # EOF

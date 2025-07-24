@@ -4,7 +4,7 @@
 #
 #	Auteur	: JHB
 #
-# 	Date    : 2 dec. 2024
+# 	Date    : 24 juillet 2025
 #
 #	Description	: Suppression d'un noyau
 #
@@ -17,8 +17,8 @@
 # Constantes de l'application
 #
 APP_NAME="rmkernel.sh"
-APP_VERSION="0.2.1"
-APP_REL_DATE="2 dec. 2024"
+APP_VERSION="0.2.2"
+APP_REL_DATE="24 juil. 2025"
 APP_AUTHOR="JHB"
 
 # Dossier(s) pour les kernel
@@ -155,33 +155,38 @@ while true; do
 
 	# Desinstallation des paquets
 	gum spin -s line --title "Retrait des paquets" -- dnf remove $KERNEL -y
-
-	# Nom court
-	KERNELVER=${KERNEL#*-}
-
-	# Suppression des fichiers "kernel"
-	#
-	folders=${#KERNEL_FOLDERS[@]}
-	if [ $folders -gt 0 ]
+	
+	if [ $? -eq 0 ];
 	then
-	    index=0
-	    while [ $index -lt $folders ]; do
-	      folder=${KERNEL_FOLDERS[$index]}
+		# Nom court
+		KERNELVER=${KERNEL#*-}
 
-	      if [ -d $folder ]; then
-		cd $folder
-		rm -rf *-$KERNELVER*
-	      fi
-	      index=$((index+1))
-	    done
-	fi
+		# Suppression des fichiers "kernel"
+		#
+		folders=${#KERNEL_FOLDERS[@]}
+		if [ $folders -gt 0 ]
+		then
+		    index=0
+		    while [ $index -lt $folders ]; do
+		      folder=${KERNEL_FOLDERS[$index]}
 
-	## Suppression des librairies
-	cd $LIB_FOLDER
-	rm -rf $KERNELVER
+		      if [ -d $folder ]; then
+			cd $folder
+			rm -rf *-$KERNELVER*
+		      fi
+		      index=$((index+1))
+		    done
+		fi
 
-	echo $"{{ Bold \"$KERNELVER a été désinstallé avec succès\"}}" \ | gum format -t template
-	echo $'\n'
+		## Suppression des librairies
+		cd $LIB_FOLDER
+		rm -rf $KERNELVER
+
+		echo $"{{ Bold \"$KERNELVER a été désinstallé avec succès\"}}" \ | gum format -t template
+		echo $'\n'
+	else
+		_exit "Erreur lors de la suppression de $KERNEL" 2	
+	fi	
 done
 
 # EOF

@@ -12,8 +12,6 @@
 #
 #import sys
 
-COLORIZER_VERSION = "1.2.1"
-
 try :
     # Pour la coloration des sorties terminal
     from termcolor import colored
@@ -73,7 +71,7 @@ class textAttribute:
     UNDERLINE = SOULIGNE = "underline"
     BLINK = CLIGNOTANT = "blink"
     REVERSE = INVERSE = "reverse"
-    CONCEALED = CACHE = "concealed"
+    CONCELED = CACHE = "concealed"
 
 #
 #   colorizer  - Colorisation du texte

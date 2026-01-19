@@ -4,7 +4,7 @@
 #
 #	Auteur	: JHB
 #
-# 	Date    : 24 juillet 2025
+# 	Date    : 19 jan. 2026
 #
 #	Description	: Suppression d'un noyau
 #
@@ -17,9 +17,11 @@
 # Constantes de l'application
 #
 APP_NAME="rmkernel.sh"
-APP_VERSION="0.2.2"
-APP_REL_DATE="24 juil. 2025"
+APP_VERSION="0.4.1"
+APP_REL_DATE="19 jan. 2026"
 APP_AUTHOR="JHB"
+
+GUM_APP="/home/linuxbrew/.linuxbrew/bin/gum"
 
 # Dossier(s) pour les kernel
 KERNEL_FOLDERS=("/boot" "/boot/loader/entries")
@@ -55,12 +57,12 @@ _strpos(){
 
 # Affichage d'une variable et de sa valeur
 _displayVariable() {
-  echo "$(gum style --foreground 99 "$1:")" "$2"
+  echo "$($GUM_APP style --foreground 99 "$1:")" "$2"
 }
 
 # Fin du script, avec message
 _exit(){
-  echo "$(gum style --foreground 212 "$1")"
+  echo "$($GUM_APP style --foreground 212 "$1")"
   exit $2
 }
 
@@ -132,14 +134,14 @@ while true; do
 	fi
 
 	# Choix du noyau à supprimer
-	KERNEL=$(gum choose  < "$TEMPFILE" )
+	KERNEL=$($GUM_APP choose  < "$TEMPFILE" )
 
 	# Sortie de l'application ?'
 	if [ $(_strpos "$KERNEL" "$STR_APP_QUIT") = 0 ]; then
 	   _exit "Terminé" 1
 	else
     	if [ ${#KERNEL} -gt 0 ]; then
-    	    gum confirm --affirmative="Oui" --negative="Annuler" "Suppression de $KERNEL" || _exit "Annulé" 1
+    	    $GUM_APP confirm --affirmative="Oui" --negative="Annuler" "Suppression de $KERNEL" || _exit "Annulé" 1
     	else
     	    _exit "Annulé" 2
         fi
@@ -153,8 +155,14 @@ while true; do
 	  _exit "Erreur dans le nom du kernel" 2
 	fi
 
-	# Desinstallation des paquets
-	gum spin -s line --title "Retrait des paquets" -- dnf remove $KERNEL -y
+	# Desinstallation des paquets du kernel
+	$GUM_APP spin -s line --title "Retrait des paquets du kernel" -- dnf remove $KERNEL -y
+	
+	# Autres paquets liés au kernel (kernel-devel... kernel-core ... etc)
+	LEFT=$(echo $KERNEL| cut -d'.' -f 1)
+	RIGHT=$(echo $KERNEL|cut -d'.' -f 2)
+	KERNEL_OTHER="${LEFT}-*-${RIGHT}"
+	$GUM_APP spin -s line --title "Retrait des paquets associés au kernel" -- dnf remove $KERNEL_OTHER -y
 	
 	if [ $? -eq 0 ];
 	then
@@ -182,7 +190,7 @@ while true; do
 		cd $LIB_FOLDER
 		rm -rf $KERNELVER
 
-		echo $"{{ Bold \"$KERNELVER a été désinstallé avec succès\"}}" \ | gum format -t template
+		echo $"{{ Bold \"$KERNELVER a été désinstallé avec succès\"}}" \ | $GUM_APP format -t template
 		echo $'\n'
 	else
 		_exit "Erreur lors de la suppression de $KERNEL" 2	
